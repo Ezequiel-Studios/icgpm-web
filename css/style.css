@@ -1,0 +1,329 @@
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+/* --- ANIMACIONES (Inicio) --- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fadeInUp {
+    animation: fadeInUp 1s ease-out;
+}
+
+@keyframes bounce-subtle {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.group:hover .icon-animate {
+    animation: bounce-subtle 0.6s ease-in-out;
+}
+
+/* --- MENÚ MÓVIL --- */
+#mobile-menu-button {
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#mobile-menu-button.active {
+    transform: rotate(180deg);
+}
+
+.hamburger-line {
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    transform-origin: center;
+}
+
+#mobile-menu-button.active .hamburger-line:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+#mobile-menu-button.active .hamburger-line:nth-child(2) {
+    opacity: 0;
+    transform: translateX(10px);
+}
+
+#mobile-menu-button.active .hamburger-line:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.menu-link {
+    opacity: 0;
+}
+
+.menu-visible .menu-link {
+    animation: slideIn 0.5s forwards ease-out;
+}
+
+/* --- AUDIO PLAYER (Prédicas) --- */
+.custom-audio-player {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.audio-play-btn {
+    min-width: 36px;
+    min-height: 36px;
+    background: #7f1d1d;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.audio-play-btn:active {
+    transform: scale(0.95);
+    background: #991b1b;
+}
+
+.audio-play-btn svg {
+    width: 16px;
+    height: 16px;
+    fill: white;
+}
+
+.audio-progress-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    justify-content: center;
+}
+
+/* BARRA GRIS DE FONDO */
+.audio-progress-bar {
+    width: 100%;
+    height: 6px;
+    background: #cbd5e1;
+    border-radius: 9999px;
+    cursor: pointer;
+    position: relative;
+    /* Indispensable para que la bolita se ubique */
+    /* IMPORTANTE: Acá NO debe haber overflow:hidden, eso era lo que ocultaba la bolita */
+}
+
+/* BARRA ROJA DE RELLENO */
+.audio-progress-fill {
+    height: 100%;
+    background: #7f1d1d;
+    width: 0%;
+    border-radius: 9999px;
+    position: relative;
+    /* Para que la bolita viaje pegada al final de esto */
+}
+
+/* LA BOLITA (KNOB) */
+.progress-knob {
+    position: absolute;
+    right: -7px;
+    /* Centrado justo en la punta de la barra roja */
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    background-color: white;
+    border: 2px solid #7f1d1d;
+    /* Borde rojo */
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    cursor: grab;
+    z-index: 20;
+    /* Capa superior para que se vea siempre */
+    opacity: 1;
+    /* Visible siempre */
+    pointer-events: none;
+    /* Deja pasar el click, el script maneja el arrastre */
+    transition: transform 0.1s;
+}
+
+/* Efecto visual al pasar el mouse */
+.audio-progress-bar:hover .progress-knob {
+    transform: translateY(-50%) scale(1.2);
+}
+
+.audio-time,
+.audio-loading {
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.audio-time {
+    color: #64748b;
+}
+
+.audio-loading {
+    color: #7f1d1d;
+    display: none;
+}
+
+.audio-loading.active {
+    display: block;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.youtube-link:active {
+    transform: scale(0.98);
+}
+
+/* --- ACORDEONES (Prédicas) --- */
+details>summary {
+    list-style: none;
+}
+
+details>summary::-webkit-details-marker {
+    display: none;
+}
+
+.accordion-summary {
+    transition: background-color 0.2s ease;
+}
+
+.accordion-content {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transform: translateY(-10px);
+    transition: max-height 0.4s ease-out, opacity 0.2s ease-out, transform 0.2s ease-out;
+}
+
+.accordion-content.open {
+    max-height: 3000px;
+    opacity: 1;
+    transform: translateY(0);
+    padding: 1.5rem;
+}
+
+.accordion-arrow {
+    transition: transform 0.2s ease;
+}
+
+.accordion-arrow.rotated {
+    transform: rotate(180deg);
+}
+
+/* --- ANIMACIONES DE MODALES (Apertura y Cierre) --- */
+@keyframes modalEnter {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes modalExit {
+    from {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(0.95) translateY(12px);
+    }
+}
+
+.modal-anim-enter {
+    animation: modalEnter 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.modal-anim-exit {
+    animation: modalExit 0.2s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+/* --- TOAST NOTIFICATIONS --- */
+#toast-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.toast-item {
+    pointer-events: auto;
+    animation: toastIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    transition: all 0.25s ease;
+}
+
+@keyframes toastOut {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(15px) scale(0.95);
+    }
+}
+
+.toast-item.toast-out {
+    animation: toastOut 0.3s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}

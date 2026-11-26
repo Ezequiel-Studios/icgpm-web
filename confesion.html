@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>ICGPM - Confesión Bautista de Fe de 1689</title>
+    <meta name="description" content="Iglesia Cristiana de la Gracia Puerto Madryn - Confesión Bautista de Fe de 1689">
+    <link rel="icon" type="image/png" href="imagenes/logo.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/confesion.css">
+</head>
+
+<body class="bg-gray-50 text-gray-900 font-sans flex flex-col min-h-screen overflow-x-hidden">
+
+    <!-- Botón Menú Mobile Principal del Sitio -->
+    <button id="mobile-menu-button"
+        class="md:hidden fixed top-4 right-6 w-12 h-12 flex flex-col justify-center items-center gap-1.5 focus:outline-none rounded-full bg-white/90 backdrop-blur-sm shadow-md hover:bg-white transition-colors z-[100]"
+        aria-label="Abrir Menú">
+        <span class="hamburger-line block w-6 h-0.5 bg-red-900 rounded-full"></span>
+        <span class="hamburger-line block w-6 h-0.5 bg-red-900 rounded-full"></span>
+        <span class="hamburger-line block w-6 h-0.5 bg-red-900 rounded-full"></span>
+    </button>
+
+    <!-- Navbar Principal -->
+    <nav class="fixed top-0 w-full bg-white/95 backdrop-blur-md shadow-md z-40 border-b border-gray-100 h-20">
+        <div class="container mx-auto px-6 h-full flex justify-between items-center relative">
+            <a href="index.html" class="flex items-center gap-3 hover:opacity-80 transition z-50">
+                <img src="imagenes/logo.png" alt="Logo ICGPM" class="h-10 w-auto object-contain">
+                <span class="text-2xl font-black text-red-900 tracking-tighter">ICGPM</span>
+            </a>
+            <div class="hidden md:flex space-x-8 font-medium text-sm uppercase tracking-wide">
+                <a href="index.html" class="text-gray-600 hover:text-red-800 transition">Inicio</a>
+                <a href="predicas.html" class="text-gray-600 hover:text-red-800 transition">Prédicas</a>
+                <a href="radio.html" class="text-gray-600 hover:text-red-800 transition">Radio</a>
+                <a href="historia.html" class="text-gray-600 hover:text-red-800 transition">Historia</a>
+                <a href="confesion.html" class="text-red-900 font-bold border-b-2 border-red-900 pb-1">Confesión
+                    1689</a>
+            </div>
+            <div class="hidden md:flex items-center gap-4 z-50">
+                <a href="https://wa.me/5492804199888" target="_blank" rel="noopener noreferrer"
+                    class="flex items-center gap-2 bg-green-600 text-white px-5 py-2 rounded-full font-bold hover:bg-green-700 transition shadow-lg shadow-green-100">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
+                    </svg>
+                    <span>WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Drawer Mobile -->
+    <div id="menu-overlay"
+        class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[90] hidden opacity-0 transition-opacity duration-500">
+    </div>
+    <div id="mobile-menu-drawer"
+        class="fixed top-0 right-0 h-full w-[70%] max-w-sm bg-white shadow-2xl z-[95] transform translate-x-full transition-transform duration-500 cubic-bezier(0.4, 0, 0.2, 1) flex flex-col border-l border-gray-100">
+        <div class="h-24 flex items-center px-8 border-b border-gray-50 bg-gray-50/50">
+            <span class="text-xs font-bold text-gray-400 tracking-widest uppercase">Navegación</span>
+        </div>
+        <div id="menu-links-container" class="flex flex-col p-8 space-y-6 overflow-y-auto h-full">
+            <a href="index.html"
+                class="menu-link text-xl font-bold text-gray-800 hover:text-red-900 transition flex items-center gap-4">Inicio</a>
+            <a href="predicas.html"
+                class="menu-link text-xl font-bold text-gray-800 hover:text-red-900 transition flex items-center gap-4">Prédicas</a>
+            <a href="radio.html"
+                class="menu-link text-xl font-bold text-gray-800 hover:text-red-900 transition flex items-center gap-4">Radio
+                24/7</a>
+            <a href="historia.html"
+                class="menu-link text-xl font-bold text-gray-800 hover:text-red-900 transition flex items-center gap-4">Historia</a>
+            <a href="confesion.html"
+                class="menu-link text-xl font-bold text-red-900 transition flex items-center gap-4">Confesión 1689</a>
+            <div class="h-px bg-gray-100 w-full my-4"></div>
+            <a href="https://wa.me/5492804199888" target="_blank"
+                class="menu-link flex items-center gap-4 text-lg font-bold text-green-600">
+                <span class="bg-green-100 p-2 rounded-full">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
+                    </svg>
+                </span>
+                WhatsApp
+            </a>
+        </div>
+    </div>
+
+    <!-- Barra de control del lector (Capítulos + Tamaño de fuente) -->
+    <div class="cbf-subbar pt-20">
+        <div class="container mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+            <button id="menu-capitulos-btn" class="cbf-btn flex items-center gap-2 md:hidden">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7" />
+                </svg>
+                <span>Capítulos</span>
+            </button>
+            <span class="text-xs md:text-sm font-bold text-gray-700 tracking-tight hidden sm:inline">
+                Confesión Bautista de Fe de 1689
+            </span>
+            <div class="flex items-center gap-2 ml-auto">
+                <span class="text-xs text-gray-400 font-medium mr-1 hidden sm:inline">Tamaño:</span>
+                <button id="menos" class="cbf-btn font-mono" title="Reducir tamaño de letra">A−</button>
+                <button id="mas" class="cbf-btn font-mono" title="Aumentar tamaño de letra">A+</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Layout del Lector: Índice + Contenido -->
+    <div class="cbf-wrap flex-grow">
+        <aside id="toc" class="cbf-toc" aria-label="Índice de capítulos">
+            <div class="px-3 py-2 mb-1 border-b border-gray-100 flex items-center justify-between">
+                <span class="text-xs font-bold text-red-900 uppercase tracking-wider">32 Capítulos</span>
+                <span class="text-[11px] text-gray-400">Doctrina</span>
+            </div>
+            <nav id="toc-links"></nav>
+        </aside>
+
+        <main class="cbf-main">
+            <article id="art" class="cbf-article">
+                <noscript>Para leer la Confesión se necesita activar JavaScript.</noscript>
+            </article>
+            <nav id="pager" class="cbf-pager" aria-label="Navegación entre capítulos"></nav>
+        </main>
+    </div>
+
+    <div id="cbf-scrim" class="cbf-scrim"></div>
+
+    <!-- Modal para Versículos Bíblicos -->
+    <div id="modal-versiculo" class="cbf-modal-backdrop hidden" aria-hidden="true" role="dialog">
+        <div class="cbf-modal-card">
+            <div class="cbf-modal-header">
+                <div>
+                    <span class="cbf-modal-tag">Reina Valera 1960</span>
+                    <h3 id="modal-cita-titulo" class="cbf-modal-title">Cita Bíblica</h3>
+                </div>
+                <button id="modal-cerrar-btn" class="cbf-modal-close" aria-label="Cerrar ventana">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div id="modal-texto-contenido" class="cbf-modal-body">
+                Cargando texto...
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/confesion-data.js"></script>
+    <script src="js/biblia-parser.js"></script>
+    <script src="js/confesion.js"></script>
+</body>
+
+</html>

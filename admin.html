@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>ICGPM - Panel de Administración</title>
+    <link rel="icon" type="image/png" href="imagenes/logo.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-gray-100 text-gray-900 font-sans min-h-screen flex flex-col antialiased">
+
+    <header class="bg-red-950 text-white shadow-md sticky top-0 z-30">
+        <div class="container mx-auto px-4 sm:px-6 h-16 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <img src="imagenes/logo.png" alt="Logo" class="h-8 w-auto">
+                <span class="font-black tracking-tight text-lg">Panel ICGPM</span>
+                <span
+                    class="bg-red-900/60 text-red-200 text-xs px-2.5 py-0.5 rounded-full font-mono font-bold">Admin</span>
+            </div>
+            <div class="flex items-center gap-4 text-sm">
+                <a href="index.html" class="text-red-200 hover:text-white transition flex items-center gap-1">
+                    <span>Sitio público</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                </a>
+                <button id="btn-logout"
+                    class="hidden text-red-300 hover:text-white font-bold transition text-xs border border-red-800 px-3 py-1.5 rounded-lg">
+                    Cerrar sesión
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow container mx-auto px-4 sm:px-6 py-8 max-w-5xl">
+        <!-- VISTA 1: FORMULARIO DE INICIO DE SESIÓN -->
+        <section id="seccion-login" class="flex flex-col items-center justify-center min-h-[60vh]">
+            <div class="bg-white p-8 sm:p-10 rounded-2xl shadow-xl border border-gray-200 max-w-md w-full">
+                <div class="text-center mb-6">
+                    <img src="imagenes/logo.png" alt="Logo" class="h-12 w-auto mx-auto mb-3">
+                    <h2 class="text-2xl font-black text-red-950">Acceso Administrador</h2>
+                    <p class="text-xs text-gray-500 mt-1">Ingresá tus credenciales para gestionar el sitio</p>
+                </div>
+                <form id="form-login" class="space-y-4">
+                    <div>
+                        <label for="login-email" class="block text-xs font-bold uppercase text-gray-600 mb-1">Correo
+                            Electrónico</label>
+                        <input type="email" id="login-email" required placeholder="admin@icgpm.com"
+                            class="w-full px-4 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-red-900 focus:outline-none text-sm">
+                    </div>
+                    <div>
+                        <label for="login-password"
+                            class="block text-xs font-bold uppercase text-gray-600 mb-1">Contraseña</label>
+                        <input type="password" id="login-password" required placeholder="••••••••"
+                            class="w-full px-4 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-red-900 focus:outline-none text-sm">
+                    </div>
+                    <button type="submit" id="btn-submit-login"
+                        class="w-full py-3 bg-red-900 hover:bg-red-800 text-white font-bold rounded-xl text-sm shadow transition">
+                        Iniciar Sesión
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- VISTA 2: PANEL DE CONTROL (Oculto hasta autenticar) -->
+        <div id="dashboard-content" class="hidden">
+            <!-- Navegación de Pestañas -->
+            <div class="flex border-b border-gray-200 mb-8">
+                <button type="button" id="tab-btn-canciones"
+                    class="py-3 px-4 sm:px-6 font-bold text-red-900 border-b-2 border-red-900 text-sm sm:text-base focus:outline-none transition-colors">
+                    🎵 Canciones del Domingo
+                </button>
+                <button type="button" id="tab-btn-series"
+                    class="py-3 px-4 sm:px-6 font-medium text-gray-500 hover:text-gray-900 border-b-2 border-transparent text-sm sm:text-base focus:outline-none transition-colors">
+                    🎙️ Series y Prédicas
+                </button>
+                <button type="button" id="tab-btn-radio"
+                    class="py-3 px-4 sm:px-6 font-medium text-gray-500 hover:text-gray-900 border-b-2 border-transparent text-sm sm:text-base focus:outline-none transition-colors">
+                    📻 Programación Radio
+                </button>
+            </div>
+
+            <!-- PESTAÑA 1: CANCIONES -->
+            <section id="seccion-canciones" class="space-y-6">
+                <div
+                    class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-900">Alabanzas del Domingo</h2>
+                        <p class="text-sm text-gray-500">Estas canciones se muestran en la sección "Preparando nuestros
+                            corazones" del inicio.</p>
+                    </div>
+                    <button id="btn-nueva-cancion"
+                        class="bg-red-900 hover:bg-red-800 text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow transition flex items-center gap-2 shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                        </svg>
+                        <span>Agregar Canción</span>
+                    </button>
+                </div>
+
+                <div id="admin-lista-canciones"
+                    class="bg-white rounded-2xl shadow-sm border border-gray-200 divide-y divide-gray-100 overflow-hidden">
+                    <!-- Inyectado por admin.js -->
+                </div>
+            </section>
+
+            <!-- PESTAÑA 2: SERIES -->
+            <section id="seccion-series" class="space-y-6 hidden">
+                <div
+                    class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-900">Series de Prédicas</h2>
+                        <p class="text-sm text-gray-500">Administrá las portadas, predicadores y episodios de audio de
+                            cada
+                            serie.</p>
+                    </div>
+                    <button id="btn-nueva-serie"
+                        class="bg-red-900 hover:bg-red-800 text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow transition flex items-center gap-2 shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                        </svg>
+                        <span>Nueva Serie</span>
+                    </button>
+                </div>
+
+                <div id="admin-lista-series" class="space-y-6">
+                    <!-- Inyectado por admin.js -->
+                </div>
+            </section>
+
+            <!-- SECCIÓN: PROGRAMACIÓN DE RADIO -->
+            <div id="seccion-radio" class="hidden space-y-6">
+                <div
+                    class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
+                    <div>
+                        <h2 class="text-xl font-black text-gray-900">Grilla de Radio 24/7</h2>
+                        <p class="text-xs text-gray-500 mt-1">Configurá los bloques horarios y audios que rotan a lo
+                            largo del día.</p>
+                    </div>
+                    <button type="button" id="btn-nuevo-programa"
+                        class="bg-red-900 hover:bg-red-950 text-white font-bold px-5 py-2.5 rounded-xl shadow transition text-sm flex items-center gap-2">
+                        <span>+</span> Nuevo Bloque / Programa
+                    </button>
+                </div>
+
+                <!-- Lista de Programas de la Radio -->
+                <div id="admin-lista-radio"
+                    class="bg-white rounded-2xl shadow-sm border border-gray-200 divide-y divide-gray-100 overflow-hidden">
+                    <div class="p-8 text-center text-gray-400 text-sm">Cargando programación de la radio...</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL CANCIÓN -->
+    <div id="modal-cancion"
+        class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4" aria-modal="true"
+        role="dialog">
+        <div
+            class="modal-box bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 sm:p-8 space-y-6 border border-gray-100">
+            <div class="flex justify-between items-center border-b border-gray-100 pb-4">
+                <h3 id="modal-cancion-titulo" class="text-lg font-bold text-gray-900">Nueva Canción</h3>
+                <button type="button"
+                    class="btn-cerrar-modal text-gray-400 hover:text-gray-600 text-2xl font-bold leading-none"
+                    aria-label="Cerrar">&times;</button>
+            </div>
+
+            <form id="form-cancion" class="space-y-4">
+                <input type="hidden" id="cancion-index" value="-1">
+                <div>
+                    <label for="cancion-titulo"
+                        class="block text-xs font-bold uppercase text-gray-600 mb-1">Título</label>
+                    <input type="text" id="cancion-titulo" required placeholder="Ej: Tu Gloria"
+                        class="w-full px-4 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-red-900 focus:outline-none text-sm">
+                </div>
+                <div>
+                    <label for="cancion-artista" class="block text-xs font-bold uppercase text-gray-600 mb-1">Artista /
+                        Autor</label>
+                    <input type="text" id="cancion-artista" required placeholder="Ej: Jonathan & Sarah Jerez"
+                        class="w-full px-4 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-red-900 focus:outline-none text-sm">
+                </div>
+                <div>
+                    <label for="cancion-link" class="block text-xs font-bold uppercase text-gray-600 mb-1">Enlace de
+                        YouTube</label>
+                    <input type="url" id="cancion-link" required placeholder="https://www.youtube.com/watch?v=..."
+                        class="w-full px-4 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-red-900 focus:outline-none text-sm">
+                </div>
+
+                <div class="flex justify-end gap-3 pt-4 border-t border-gray-100">
+                    <button type="button"
+                        class="btn-cerrar-modal px-5 py-2 rounded-xl text-gray-600 font-bold hover:bg-gray-100 text-sm transition">Cancelar</button>
+                    <button type="submit"
+                        class="px-6 py-2 rounded-xl bg-red-900 hover:bg-red-800 text-white font-bold text-sm shadow transition">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL SERIE -->
+    <div id="modal-serie" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4"
+        aria-modal="true" role="dialog">
+        <div
+            class="modal-box bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 sm:p-8 space-y-6 border border-gray-100">
+            <div class="flex justify-between items-center border-b border-gray-100 pb-4">
+                <h3 id="modal-serie-titulo" class="text-lg font-bold text-gray-900">Nueva Serie</h3>
+                <button type="button"
+                    class="btn-cerrar-modal text-gray-400 hover:text-gray-600 text-2xl font-bold leading-none"
+                    aria-label="Cerrar">&times;</button>
+            </div>
+
+            <form id="form-serie" class="space-y-4">
+                <input type="hidden" id="serie-id" value="">
+                <div>
+                    <label for="serie-nombre" class="block text-xs font-bold uppercase text-gray-600 mb-1">Título de la
+                        Serie</label>
+                    <input type="text" id="serie-nombre" required
+                        placeholder="Ej: Serie Filipenses: Gozo en el evangelio"
+                        class="w-full px-4 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-red-900 focus:outline-none text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label for="serie-predicador"
+                            class="block text-xs font-bold uppercase text-gray-600 mb-1">Predicador</label>
+                        <input type="text" id="serie-predicador" required placeholder="Ej: Pr. Alejandro Ramos"
+                            class="w-full px-4 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-red-900 focus:outline-none text-sm">
+                    </div>
+                    <div>
+                        <label for="serie-ano" class="block text-xs font-bold uppercase text-gray-600 mb-1">Año /
+                            Período</label>
+                        <input type="text" id="serie-ano" required placeholder="Ej: 2026"
+                            class="w-full px-4 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-red-900 focus:outline-none text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-gray-600 mb-1">Imagen de Portada</label>
+                    <div class="flex gap-2">
+                        <input type="file" id="serie-portada-file" accept="image/*"
+                            class="w-full text-xs text-gray-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-red-50 file:text-red-900 hover:file:bg-red-100 border border-gray-300 rounded-xl p-1">
+                    </div>
+                    <input type="hidden" id="serie-portada" value="">
+                    <div id="serie-preview-container" class="mt-2 hidden">
+                        <p class="text-[10px] uppercase font-bold text-gray-400 mb-1">Vista previa:</p>
+                        <img id="serie-preview-img" src="" alt="Previsualización"
+                            class="w-full h-32 object-cover rounded-xl border border-gray-200">
+                    </div>
+                </div>
+                <div>
+                    <label for="serie-youtube" class="block text-xs font-bold uppercase text-gray-600 mb-1">Playlist de
+                        YouTube</label>
+                    <input type="url" id="serie-youtube" required placeholder="https://youtube.com/playlist?list=..."
+                        class="w-full px-4 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-red-900 focus:outline-none text-sm">
+                </div>
+
+                <div class="flex justify-end gap-3 pt-4 border-t border-gray-100">
+                    <button type="button"
+                        class="btn-cerrar-modal px-5 py-2 rounded-xl text-gray-600 font-bold hover:bg-gray-100 text-sm transition">Cancelar</button>
+                    <button type="submit"
+                        class="px-6 py-2 rounded-xl bg-red-900 hover:bg-red-800 text-white font-bold text-sm shadow transition">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: PROGRAMA DE RADIO -->
+    <div id="modal-radio"
+        class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4 backdrop-blur-sm">
+        <div
+            class="modal-box bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-gray-100 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-5 pb-3 border-b border-gray-100">
+                <h3 id="modal-radio-titulo" class="text-lg font-black text-gray-900">Nuevo Bloque de Radio</h3>
+                <button type="button"
+                    class="btn-cerrar-modal text-gray-400 hover:text-gray-700 text-xl font-bold">✕</button>
+            </div>
+            <form id="form-radio" class="space-y-4">
+                <input type="hidden" id="radio-id" value="">
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Hora Inicio (24h)</label>
+                        <input type="time" id="radio-hora" required
+                            class="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-red-900 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Tipo de bloque</label>
+                        <select id="radio-tipo"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-red-900 focus:outline-none">
+                            <option value="música">🎵 Música / Alabanza</option>
+                            <option value="predica">📖 Prédica / Mensaje</option>
+                            <option value="devocional">🎙️ Devocional / Podcast</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Nombre del Programa /
+                        Bloque</label>
+                    <input type="text" id="radio-titulo" placeholder="Ej: Mañanas de Adoración" required
+                        class="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-red-900 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Descripción corta
+                        (opcional)</label>
+                    <input type="text" id="radio-descripcion" placeholder="Ej: Canciones de alabanza y reflexión"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-red-900 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Archivo de Audio (MP3)</label>
+                    <input type="file" id="radio-audio-file" accept="audio/*"
+                        class="w-full text-xs text-gray-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-red-50 file:text-red-900 hover:file:bg-red-100 cursor-pointer">
+                    <input type="hidden" id="radio-audio-url" value="">
+                </div>
+
+                <div class="flex justify-end gap-3 pt-4 border-t border-gray-100">
+                    <button type="button"
+                        class="btn-cerrar-modal px-4 py-2 text-sm text-gray-600 font-bold hover:bg-gray-100 rounded-xl transition">Cancelar</button>
+                    <button type="submit"
+                        class="px-5 py-2 text-sm bg-red-900 text-white font-bold rounded-xl hover:bg-red-950 transition">Guardar
+                        Bloque</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL PRÉDICA -->
+    <div id="modal-predica"
+        class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4" aria-modal="true"
+        role="dialog">
+        <div
+            class="modal-box bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 sm:p-8 space-y-6 border border-gray-100">
+            <div class="flex justify-between items-center border-b border-gray-100 pb-4">
+                <div>
+                    <h3 id="modal-predica-titulo" class="text-lg font-bold text-gray-900">Agregar Prédica</h3>
+                    <p id="modal-predica-subtitulo" class="text-xs text-red-900 font-bold"></p>
+                </div>
+                <button type="button"
+                    class="btn-cerrar-modal text-gray-400 hover:text-gray-600 text-2xl font-bold leading-none"
+                    aria-label="Cerrar">&times;</button>
+            </div>
+
+            <form id="form-predica" class="space-y-4">
+                <input type="hidden" id="predica-serie-id" value="">
+                <input type="hidden" id="predica-index" value="-1">
+
+                <div class="grid grid-cols-3 gap-4">
+                    <div>
+                        <label for="predica-num" class="block text-xs font-bold uppercase text-gray-600 mb-1">Nº</label>
+                        <input type="number" id="predica-num" required min="1"
+                            class="w-full px-4 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-red-900 focus:outline-none text-sm">
+                    </div>
+                    <div class="col-span-2">
+                        <label for="predica-fecha"
+                            class="block text-xs font-bold uppercase text-gray-600 mb-1">Fecha</label>
+                        <input type="text" id="predica-fecha" required placeholder="Ej: 10 Dic"
+                            class="w-full px-4 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-red-900 focus:outline-none text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label for="predica-titulo-input"
+                        class="block text-xs font-bold uppercase text-gray-600 mb-1">Título del Sermón</label>
+                    <input type="text" id="predica-titulo-input" required placeholder="Ej: Introducción y Contexto"
+                        class="w-full px-4 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-red-900 focus:outline-none text-sm">
+                </div>
+                <div>
+                    <label for="predica-pasaje" class="block text-xs font-bold uppercase text-gray-600 mb-1">Pasaje
+                        Bíblico</label>
+                    <input type="text" id="predica-pasaje" required placeholder="Ej: Filipenses 1:1-11"
+                        class="w-full px-4 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-red-900 focus:outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-gray-600 mb-1">Archivo de Audio</label>
+                    <input type="file" id="predica-audio-file" accept="audio/*"
+                        class="w-full text-xs text-gray-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-red-50 file:text-red-900 hover:file:bg-red-100 border border-gray-300 rounded-xl p-1">
+                    <input type="hidden" id="predica-audio" value="">
+                </div>
+
+                <div class="flex justify-end gap-3 pt-4 border-t border-gray-100">
+                    <button type="button"
+                        class="btn-cerrar-modal px-5 py-2 rounded-xl text-gray-600 font-bold hover:bg-gray-100 text-sm transition">Cancelar</button>
+                    <button type="submit"
+                        class="px-6 py-2 rounded-xl bg-red-900 hover:bg-red-800 text-white font-bold text-sm shadow transition">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL DE CONFIRMACIÓN DE ELIMINACIÓN -->
+    <div id="modal-confirmar"
+        class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4" aria-modal="true"
+        role="dialog">
+        <div
+            class="modal-box bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 text-center space-y-4 border border-gray-100">
+            <div
+                class="w-12 h-12 rounded-full bg-red-100 text-red-900 flex items-center justify-center mx-auto text-xl font-bold">
+                ⚠️</div>
+            <div>
+                <h3 class="text-base font-bold text-gray-900" id="confirm-titulo">¿Eliminar elemento?</h3>
+                <p class="text-xs text-gray-500 mt-1" id="confirm-mensaje">Esta acción no se puede deshacer.</p>
+            </div>
+            <div class="flex justify-center gap-3 pt-2">
+                <button type="button"
+                    class="btn-cerrar-modal px-4 py-2 rounded-xl text-gray-600 font-bold hover:bg-gray-100 text-xs transition">Cancelar</button>
+                <button type="button" id="btn-ejecutar-eliminar"
+                    class="px-5 py-2 rounded-xl bg-red-900 hover:bg-red-800 text-white font-bold text-xs shadow transition">Eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+    <script type="module" src="js/admin.js"></script>
+</body>
+
+</html>
