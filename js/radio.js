@@ -12,11 +12,20 @@ let siguienteBloque = null;
 let isPlaying = false;
 let fadeInterval = null;
 
+// Control de volumen
+let savedVolume = parseFloat(localStorage.getItem('radio_volume'));
+let userVolume = isNaN(savedVolume) ? 1 : Math.max(0, Math.min(1, savedVolume));
+let prevVolumeBeforeMute = userVolume > 0 ? userVolume : 1;
+
 // Elementos del DOM
 const primaryAudio = document.getElementById('audio-player');
 const secondaryAudio = new Audio(); // Reproductor auxiliar para el fundido cruzado
 let activePlayer = primaryAudio;
 let inactivePlayer = secondaryAudio;
+
+// Inicializar volúmenes
+if (primaryAudio) primaryAudio.volume = userVolume;
+secondaryAudio.volume = userVolume;
 
 const btnToggle = document.getElementById('btn-radio-toggle');
 const btnLabel = document.getElementById('radio-btn-label');
@@ -25,6 +34,34 @@ const currentDesc = document.getElementById('radio-current-desc');
 const nextInfo = document.getElementById('radio-next-info');
 const scheduleContainer = document.getElementById('radio-schedule-list');
 const relojActual = document.getElementById('reloj-actual');
+
+const volumeSlider = document.getElementById('radio-volume');
+const btnMute = document.getElementById('btn-volume-mute');
+const iconVolHigh = document.getElementById('icon-vol-high');
+const iconVolMute = document.getElementById('icon-vol-mute');
+
+// Sincronizar UI de volumen
+function actualizarUIVolumen() {
+    if (volumeSlider) volumeSlider.value = userVolume;
+    if (iconVolHigh && iconVolMute) {
+        if (userVolume === 0) {
+            iconVolHigh.classList.add('hidden');
+            iconVolMute.classList.remove('hidden');
+        } else {
+            iconVolHigh.classList.remove('hidden');
+            iconVolMute.classList.add('hidden');
+        }
+    }
+}
+
+function aplicarVolumen(nuevoVolumen) {
+    userVolume = Math.max(0, Math.min(1, nuevoVolumen));
+    localStorage.setItem('radio_volume', userVolume.toString());
+    if (activePlayer && !fadeInterval) {
+        activePlayer.volume = userVolume;
+    }
+    actualizarUIVolumen();
+}
 
 // Cargar la grilla desde Firestore
 async function cargarGrilla() {
@@ -37,7 +74,10 @@ async function cargarGrilla() {
         renderGrilla();
     } catch (error) {
         console.error("Error al cargar la radio:", error);
-        currentTitle.textContent = "Sin programación cargada";
+        if (currentTitle) currentTitle.textContent = "Sin programación cargada";
+        if (scheduleContainer) {
+            scheduleContainer.innerHTML = `<div class="p-8 text-center text-red-600 text-sm">No se pudo cargar la programación.</div>`;
+        }
     }
 }
 
@@ -102,16 +142,16 @@ function ejecutarCrossfade(nuevaUrl, horaInicio, duracionFadeMs = 2500) {
                 pasoActual++;
                 const progreso = pasoActual / pasos;
 
-                // Baja el volumen del audio saliente y sube el del entrante
-                activePlayer.volume = Math.max(0, 1 - progreso);
-                inactivePlayer.volume = Math.min(1, progreso);
+                // Modula el volumen proporcional al volumen elegido por el usuario
+                activePlayer.volume = Math.max(0, userVolume * (1 - progreso));
+                inactivePlayer.volume = Math.min(userVolume, userVolume * progreso);
 
                 if (pasoActual >= pasos) {
                     clearInterval(fadeInterval);
                     fadeInterval = null;
 
                     activePlayer.pause();
-                    activePlayer.volume = 1;
+                    activePlayer.volume = userVolume;
 
                     // Intercambiar roles de reproductores
                     const temp = activePlayer;
@@ -123,13 +163,8 @@ function ejecutarCrossfade(nuevaUrl, horaInicio, duracionFadeMs = 2500) {
     };
 }
 
-// Actualizar textos, grilla y disparar transiciones
+// Actualizar textos, grilla y disparar transiciones sólo cuando cambia el programa
 function actualizarSintonizador() {
-    const ahora = new Date();
-    if (relojActual) {
-        relojActual.textContent = ahora.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' hs';
-    }
-
     const res = calcularBloques();
     if (!res.activo) return;
 
@@ -137,33 +172,47 @@ function actualizarSintonizador() {
     bloqueActual = res.activo;
     siguienteBloque = res.siguiente;
 
-    currentTitle.textContent = bloqueActual.titulo;
-    currentDesc.textContent = bloqueActual.descripcion || `Programa al aire • ${bloqueActual.tipo.toUpperCase()}`;
+    if (currentTitle) currentTitle.textContent = bloqueActual.titulo;
+    if (currentDesc) currentDesc.textContent = bloqueActual.descripcion || `Programa al aire • ${bloqueActual.tipo.toUpperCase()}`;
 
-    if (siguienteBloque) {
+    if (siguienteBloque && nextInfo) {
         nextInfo.textContent = `A continuación: ${siguienteBloque.titulo} (${siguienteBloque.hora} hs)`;
     }
 
-    // Si cambió el bloque mientras la radio estaba sonando, aplica el Crossfade
-    if (cambioDePrograma && isPlaying && bloqueActual.audioUrl) {
-        ejecutarCrossfade(bloqueActual.audioUrl, bloqueActual.hora);
+    if (cambioDePrograma) {
+        renderGrilla();
+        // Si cambió el bloque mientras la radio estaba sonando, aplica el Crossfade
+        if (isPlaying && bloqueActual.audioUrl) {
+            ejecutarCrossfade(bloqueActual.audioUrl, bloqueActual.hora);
+        }
+    }
+}
+
+// Actualizar solo el reloj en tiempo real
+function actualizarReloj() {
+    if (relojActual) {
+        const ahora = new Date();
+        relojActual.textContent = ahora.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' hs';
     }
 }
 
 // Reproducción inicial al presionar Play
 function iniciarReproduccion() {
-    if (!bloqueActual || !bloqueActual.audioUrl) return;
+    if (!bloqueActual || !bloqueActual.audioUrl) {
+        if (currentDesc) currentDesc.textContent = "El programa actual no tiene audio asignado.";
+        return;
+    }
 
     activePlayer.src = bloqueActual.audioUrl;
-    activePlayer.volume = 1;
+    activePlayer.volume = userVolume;
 
     activePlayer.onloadedmetadata = () => {
         const offset = calcularOffsetEnVivo(bloqueActual.hora, activePlayer.duration);
         activePlayer.currentTime = offset;
         activePlayer.play().then(() => {
             isPlaying = true;
-            btnToggle.textContent = "⏸";
-            btnLabel.textContent = "Pausar";
+            if (btnToggle) btnToggle.textContent = "⏸";
+            if (btnLabel) btnLabel.textContent = "Pausar";
         }).catch(err => console.error("Error al iniciar audio:", err));
     };
 }
@@ -177,11 +226,11 @@ function pausarReproduccion() {
     activePlayer.pause();
     inactivePlayer.pause();
     isPlaying = false;
-    btnToggle.textContent = "▶";
-    btnLabel.textContent = "Escuchar en Vivo";
+    if (btnToggle) btnToggle.textContent = "▶";
+    if (btnLabel) btnLabel.textContent = "Escuchar en Vivo";
 }
 
-// Renderizar la grilla en el DOM
+// Renderizar la grilla en el DOM (solo cuando hay cambios de programas)
 function renderGrilla() {
     if (!scheduleContainer) return;
 
@@ -213,7 +262,7 @@ function renderGrilla() {
 // Eventos de botones
 btnToggle?.addEventListener('click', () => {
     if (!bloqueActual || !bloqueActual.audioUrl) {
-        alert("El bloque actual no tiene un audio asignado.");
+        alert("El bloque actual no tiene un audio asignado todavía.");
         return;
     }
 
@@ -224,8 +273,23 @@ btnToggle?.addEventListener('click', () => {
     }
 });
 
+// Eventos de control de volumen
+volumeSlider?.addEventListener('input', (e) => {
+    aplicarVolumen(parseFloat(e.target.value));
+});
+
+btnMute?.addEventListener('click', () => {
+    if (userVolume > 0) {
+        prevVolumeBeforeMute = userVolume;
+        aplicarVolumen(0);
+    } else {
+        aplicarVolumen(prevVolumeBeforeMute || 1);
+    }
+});
+
 // Resincronización al finalizar un audio
 [primaryAudio, secondaryAudio].forEach(player => {
+    if (!player) return;
     player.addEventListener('ended', () => {
         if (isPlaying) {
             actualizarSintonizador();
@@ -234,11 +298,15 @@ btnToggle?.addEventListener('click', () => {
     });
 });
 
-// Inicialización periódica
+// Inicialización
 document.addEventListener('DOMContentLoaded', () => {
+    actualizarUIVolumen();
+    actualizarReloj();
     cargarGrilla();
-    setInterval(() => {
-        actualizarSintonizador();
-        renderGrilla();
-    }, 1000); // Chequea cada segundo para sincronización exacta
+
+    // Actualiza el reloj cada 1 segundo (muy liviano)
+    setInterval(actualizarReloj, 1000);
+
+    // Chequea si corresponde cambiar de bloque cada 15 segundos (en vez de re-renderizar todo cada 1s)
+    setInterval(actualizarSintonizador, 15000);
 });

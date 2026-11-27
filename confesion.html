@@ -7,6 +7,14 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <title>ICGPM - Confesión Bautista de Fe de 1689</title>
     <meta name="description" content="Iglesia Cristiana de la Gracia Puerto Madryn - Confesión Bautista de Fe de 1689">
+    <meta name="theme-color" content="#7f1d1d">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="imagenes/logo.png">
+    <meta property="og:title" content="ICGPM - Confesión 1689">
+    <meta property="og:description" content="Confesión Bautista de Fe de 1689 con referencias bíblicas interactivas.">
+    <meta property="og:image" content="https://icgpm-oficial.web.app/imagenes/logo.png">
+    <meta property="og:url" content="https://icgpm-oficial.web.app/confesion.html">
+    <meta property="og:type" content="website">
     <link rel="icon" type="image/png" href="imagenes/logo.png">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/confesion.css">
@@ -99,6 +107,11 @@
                 Confesión Bautista de Fe de 1689
             </span>
             <div class="flex items-center gap-2 ml-auto">
+                <button id="toggle-dark-mode" class="cbf-btn flex items-center gap-1.5" title="Modo claro / oscuro">
+                    <span id="dark-mode-icon">🌙</span>
+                    <span class="hidden sm:inline text-xs font-bold">Noche</span>
+                </button>
+                <div class="h-4 w-px bg-gray-200 mx-1 hidden sm:block"></div>
                 <span class="text-xs text-gray-400 font-medium mr-1 hidden sm:inline">Tamaño:</span>
                 <button id="menos" class="cbf-btn font-mono" title="Reducir tamaño de letra">A−</button>
                 <button id="mas" class="cbf-btn font-mono" title="Aumentar tamaño de letra">A+</button>

@@ -1,0 +1,25 @@
+{
+  "name": "ICGPM - Iglesia Cristiana de la Gracia",
+  "short_name": "ICGPM",
+  "description": "Iglesia Cristiana de la Gracia Puerto Madryn. Horarios, prédicas, alabanzas y radio 24/7.",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#7f1d1d",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "imagenes/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "imagenes/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -186,6 +186,29 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("mas").onclick = () => aplicarFuente(fs + 1);
     document.getElementById("menos").onclick = () => aplicarFuente(fs - 1);
 
+    // Modo Oscuro (Dark Mode)
+    const btnDarkMode = document.getElementById("toggle-dark-mode");
+    const iconDarkMode = document.getElementById("dark-mode-icon");
+    let isDark = false;
+    try {
+        isDark = localStorage.getItem("cbf-dark-mode") === "true";
+    } catch (e) { }
+
+    function aplicarModoOscuro(dark) {
+        isDark = dark;
+        document.body.classList.toggle("dark-reader", isDark);
+        if (iconDarkMode) iconDarkMode.textContent = isDark ? "☀️" : "🌙";
+        try {
+            localStorage.setItem("cbf-dark-mode", isDark);
+        } catch (e) { }
+    }
+
+    aplicarModoOscuro(isDark);
+
+    if (btnDarkMode) {
+        btnDarkMode.onclick = () => aplicarModoOscuro(!isDark);
+    }
+
     if (btnCapitulos) {
         btnCapitulos.onclick = () => document.body.classList.toggle("menu-capitulos-abierto");
     }

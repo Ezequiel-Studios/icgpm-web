@@ -1,6 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 100px;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+.font-serif-bible {
+    font-family: 'Lora', Georgia, serif;
 }
 
 /* --- ANIMACIONES (Inicio) --- */
@@ -326,4 +337,74 @@ details>summary::-webkit-details-marker {
         opacity: 1;
         transform: translateY(0) scale(1);
     }
+}
+
+/* --- BOTÓN FLOTANTE WHATSAPP --- */
+.whatsapp-float-btn {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    z-index: 50;
+    display: inline-flex;
+    width: auto !important;
+    max-width: fit-content;
+    align-items: center;
+    gap: 8px;
+    background-color: #25d366;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 9999px;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: 0 10px 25px -5px rgba(37, 211, 102, 0.4), 0 8px 10px -6px rgba(37, 211, 102, 0.2);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    text-decoration: none;
+}
+
+.whatsapp-float-btn:hover {
+    background-color: #20ba5a;
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 15px 30px -5px rgba(37, 211, 102, 0.5);
+}
+
+.whatsapp-float-pulse {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #10b981;
+}
+
+/* --- TIMELINE HISTORIA --- */
+.timeline-stem {
+    position: relative;
+}
+
+.timeline-stem::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 20px;
+    width: 2px;
+    background: #e5e7eb;
+}
+
+@media (min-width: 768px) {
+    .timeline-stem::before {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+/* --- TARJETAS CON EFECTO LIFT --- */
+.card-hover-lift {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px -5px rgba(0, 0, 0, 0.08);
 }

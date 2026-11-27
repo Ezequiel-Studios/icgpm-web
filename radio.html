@@ -7,6 +7,15 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <title>ICGPM - Radio 24/7</title>
     <meta name="description" content="Iglesia Cristiana de la Gracia Puerto Madryn - Radio Online">
+    <meta name="theme-color" content="#7f1d1d">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="imagenes/logo.png">
+    <meta property="og:title" content="ICGPM - Radio 24/7">
+    <meta property="og:description"
+        content="Radio Online de la Iglesia Cristiana de la Gracia Puerto Madryn. Alabanzas, prédicas y devocionales continuos.">
+    <meta property="og:image" content="https://icgpm-oficial.web.app/imagenes/logo.png">
+    <meta property="og:url" content="https://icgpm-oficial.web.app/radio.html">
+    <meta property="og:type" content="website">
     <link rel="icon" type="image/png" href="imagenes/logo.png">
     <link rel="stylesheet" href="css/style.css">
 </head>
@@ -126,13 +135,25 @@
                         <p id="radio-next-info" class="text-xs text-gray-400 italic pt-1"></p>
                     </div>
 
-                    <!-- Botón Play/Pausa -->
-                    <div class="shrink-0 flex flex-col items-center gap-2">
+                    <!-- Botón Play/Pausa y Control de Volumen -->
+                    <div class="shrink-0 flex flex-col items-center gap-3">
                         <button type="button" id="btn-radio-toggle"
                             class="w-20 h-20 bg-white text-red-950 hover:bg-red-50 hover:scale-105 active:scale-95 rounded-full shadow-2xl flex items-center justify-center text-3xl font-black transition cursor-pointer">
                             ▶
                         </button>
                         <span id="radio-btn-label" class="text-xs font-bold text-red-200">Escuchar en Vivo</span>
+
+                        <div class="flex items-center gap-2 bg-black/30 backdrop-blur-sm px-3 py-1.5 rounded-full mt-1 border border-white/10">
+                            <button id="btn-volume-mute" type="button" class="text-red-200 hover:text-white transition focus:outline-none" aria-label="Silenciar o activar sonido">
+                                <svg id="icon-vol-high" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M11 5L6 9H2v6h4l5 4V5z"/>
+                                </svg>
+                                <svg id="icon-vol-mute" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H2v-6h3.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z m11-4l4 4m0-4l-4 4"/>
+                                </svg>
+                            </button>
+                            <input type="range" id="radio-volume" min="0" max="1" step="0.05" value="1" class="w-20 h-1 accent-red-400 bg-white/20 rounded-lg cursor-pointer" aria-label="Volumen">
+                        </div>
                     </div>
                 </div>
 
@@ -153,7 +174,34 @@
 
                 <div id="radio-schedule-list"
                     class="bg-white rounded-2xl shadow-sm border border-gray-200 divide-y divide-gray-100 overflow-hidden">
-                    <div class="p-8 text-center text-gray-400 text-sm">Cargando grilla de horarios...</div>
+                    <!-- Skeleton mientras carga -->
+                    <div class="animate-pulse p-4 flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
+                            <div class="w-16 h-6 bg-gray-200 rounded-lg shrink-0"></div>
+                            <div class="space-y-2 flex-1">
+                                <div class="w-48 h-4 bg-gray-200 rounded"></div>
+                                <div class="w-32 h-3 bg-gray-100 rounded"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animate-pulse p-4 flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
+                            <div class="w-16 h-6 bg-gray-200 rounded-lg shrink-0"></div>
+                            <div class="space-y-2 flex-1">
+                                <div class="w-40 h-4 bg-gray-200 rounded"></div>
+                                <div class="w-24 h-3 bg-gray-100 rounded"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animate-pulse p-4 flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
+                            <div class="w-16 h-6 bg-gray-200 rounded-lg shrink-0"></div>
+                            <div class="space-y-2 flex-1">
+                                <div class="w-52 h-4 bg-gray-200 rounded"></div>
+                                <div class="w-36 h-3 bg-gray-100 rounded"></div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </section>
 
@@ -180,7 +228,15 @@
                     rel="noopener noreferrer"
                     class="text-white font-medium hover:text-red-400 underline decoration-red-500 underline-offset-4">José
                     Alberdi 800 ↗</a>
-                <p class="text-gray-500 text-sm mt-1">Puerto Madryn, Chubut</p>
+                <p class="text-gray-500 text-sm mt-1 mb-4">Puerto Madryn, Chubut</p>
+
+                <div class="rounded-2xl overflow-hidden shadow-lg border border-gray-800 max-w-sm mx-auto md:mx-0">
+                    <iframe
+                        src="https://maps.google.com/maps?q=Jose+Alberdi+800,+Puerto+Madryn,+Chubut&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                        width="100%" height="160" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                        title="Ubicación ICGPM en Google Maps">
+                    </iframe>
+                </div>
             </div>
             <div>
                 <h4 class="font-bold text-lg mb-4 text-red-500">Síguenos</h4>
@@ -212,6 +268,17 @@
         <div class="text-center mt-8 text-gray-600 text-sm">© <span id="current-year"></span> ICGPM. Todos los derechos
             reservados.</div>
     </footer>
+
+    <!-- Botón Flotante de WhatsApp -->
+    <a href="https://wa.me/5492804199888" target="_blank" rel="noopener noreferrer"
+        class="fixed bottom-6 left-6 z-50 inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white px-4 py-3 rounded-full shadow-2xl hover:scale-105 transition-all text-sm font-bold"
+        aria-label="Escribinos por WhatsApp">
+        <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+            <path
+                d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
+        </svg>
+        <span>Escribinos</span>
+    </a>
 
     <script type="module" src="js/radio.js"></script>
     <script src="js/script.js"></script>
