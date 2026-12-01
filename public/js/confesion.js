@@ -236,13 +236,127 @@ document.addEventListener("DOMContentLoaded", () => {
         btnCapitulos.onclick = () => document.body.classList.toggle("menu-capitulos-abierto");
 
     const searchInput = document.getElementById("confesion-search");
-    if (searchInput) {
-        searchInput.addEventListener("input", (e) => {
-            const term = e.target.value.toLowerCase().trim();
-            tocLinks.querySelectorAll("a").forEach(a => {
-                const txt = a.textContent.toLowerCase();
-                a.style.display = (!term || txt.includes(term)) ? "" : "none";
+    const resultsBox = document.getElementById("confesion-results");
+
+    function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function textoCapitulo(c) {
+        const partes = [c.titulo];
+        (c.parrafos || []).forEach(p => {
+            (p.bloques || []).forEach(b => {
+                if (b.tabla) {
+                    partes.push(b.tabla.titulo || "");
+                    (b.tabla.columnas || []).forEach(col => partes.push(col.join(" ")));
+                    return;
+                }
+                b.forEach(g => {
+                    if (g && g.t != null) partes.push(g.t);
+                    else if (g && g.i != null) partes.push(g.i);
+                });
             });
+            (p.notas || []).forEach(nt => partes.push(nt.texto || ""));
+        });
+        return partes.join(" ");
+    }
+
+    const textosCap = C.map(c => ({ n: c.n, titulo: c.titulo, texto: textoCapitulo(c) }));
+
+    function quitarMarcas() {
+        art.querySelectorAll("mark.cbf-mark").forEach(m => m.replaceWith(document.createTextNode(m.textContent)));
+        art.normalize();
+    }
+
+    function resaltarEnArticulo(term) {
+        quitarMarcas();
+        if (!term) return;
+        const lower = term.toLowerCase();
+        const walker = document.createTreeWalker(art, NodeFilter.SHOW_TEXT, {
+            acceptNode: (node) => {
+                if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+                const p = node.parentElement;
+                if (p && p.closest("sup, .cbf-kick, .credit, .notas")) return NodeFilter.FILTER_REJECT;
+                return NodeFilter.FILTER_ACCEPT;
+            }
+        });
+        const nodes = [];
+        let node;
+        while ((node = walker.nextNode())) nodes.push(node);
+        let first = null;
+        nodes.forEach(nd => {
+            const text = nd.nodeValue;
+            let i = text.toLowerCase().indexOf(lower);
+            if (i === -1) return;
+            const frag = document.createDocumentFragment();
+            let last = 0;
+            while (i !== -1) {
+                frag.appendChild(document.createTextNode(text.slice(last, i)));
+                const mark = document.createElement("mark");
+                mark.className = "cbf-mark";
+                mark.textContent = text.slice(i, i + term.length);
+                frag.appendChild(mark);
+                if (!first) first = mark;
+                last = i + term.length;
+                i = text.toLowerCase().indexOf(lower, last);
+            }
+            frag.appendChild(document.createTextNode(text.slice(last)));
+            nd.replaceWith(frag);
+        });
+        if (first) first.scrollIntoView({ block: "center" });
+    }
+
+    let pendingTerm = "";
+
+    function buscar(term) {
+        term = term.trim();
+        const lower = term.toLowerCase();
+        if (lower.length < 2) {
+            resultsBox.classList.add("hidden");
+            resultsBox.innerHTML = "";
+            return;
+        }
+        const res = [];
+        textosCap.forEach(c => {
+            const idx = c.texto.toLowerCase().indexOf(lower);
+            if (idx !== -1) {
+                const start = Math.max(0, idx - 40);
+                const snip = (start > 0 ? "…" : "") + c.texto.slice(start, idx + term.length + 60) + "…";
+                res.push({ n: c.n, titulo: c.titulo, snip });
+            }
+        });
+        if (res.length === 0) {
+            resultsBox.innerHTML = '<div class="cbf-result" style="cursor:default;color:#9ca3af;">Sin resultados</div>';
+        } else {
+            const total = res.length;
+            resultsBox.innerHTML = res.slice(0, 50).map(r =>
+                `<button type="button" class="cbf-result" data-n="${r.n}"><span class="r-cap">Cap. ${r.n} — ${esc(r.titulo)}</span><span class="r-snip">${esc(r.snip)}</span></button>`
+            ).join("") + (total > 50 ? `<div class="cbf-result" style="cursor:default;color:#9ca3af;">… y ${total - 50} más. Refiná la búsqueda.</div>` : "");
+        }
+        resultsBox.classList.remove("hidden");
+    }
+
+    if (searchInput) {
+        searchInput.addEventListener("input", (e) => buscar(e.target.value));
+        searchInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+                const first = resultsBox.querySelector(".cbf-result[data-n]");
+                if (first) first.click();
+            } else if (e.key === "Escape") {
+                resultsBox.classList.add("hidden");
+            }
+        });
+    }
+
+    if (resultsBox) {
+        resultsBox.addEventListener("click", (e) => {
+            const btn = e.target.closest(".cbf-result[data-n]");
+            if (!btn) return;
+            const n = btn.getAttribute("data-n");
+            pendingTerm = searchInput ? searchInput.value.trim() : "";
+            location.hash = `#cap-${n}`;
+            resultsBox.classList.add("hidden");
+            setTimeout(() => { if (pendingTerm) resaltarEnArticulo(pendingTerm); }, 60);
         });
     }
     }

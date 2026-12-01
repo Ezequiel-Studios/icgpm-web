@@ -1,17 +1,55 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function esAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'admin@icgpm.com';
+    }
+
     match /canciones/{doc} {
       allow read: if true;
-      allow write: if request.auth != null;
+      allow create: if esAdmin()
+        && request.resource.data.titulo is string
+        && request.resource.data.titulo.size() > 0
+        && request.resource.data.artista is string
+        && request.resource.data.link is string;
+      allow update: if esAdmin()
+        && request.resource.data.titulo is string
+        && request.resource.data.titulo.size() > 0
+        && request.resource.data.artista is string
+        && request.resource.data.link is string;
+      allow delete: if esAdmin();
     }
+
     match /series/{doc} {
       allow read: if true;
-      allow write: if request.auth != null;
+      allow create: if esAdmin()
+        && request.resource.data.titulo is string
+        && request.resource.data.titulo.size() > 0
+        && request.resource.data.predicador is string
+        && request.resource.data['año'] is string
+        && request.resource.data.predicas is list;
+      allow update: if esAdmin()
+        && request.resource.data.titulo is string
+        && request.resource.data.titulo.size() > 0
+        && request.resource.data.predicas is list;
+      allow delete: if esAdmin();
     }
+
     match /radio/{doc} {
       allow read: if true;
-      allow write: if request.auth != null;
+      allow create: if esAdmin()
+        && request.resource.data.hora is string
+        && request.resource.data.tipo in ['música', 'predica', 'devocional']
+        && request.resource.data.titulo is string
+        && request.resource.data.titulo.size() > 0
+        && request.resource.data.audioUrl is string;
+      allow update: if esAdmin()
+        && request.resource.data.hora is string
+        && request.resource.data.tipo in ['música', 'predica', 'devocional']
+        && request.resource.data.titulo is string
+        && request.resource.data.titulo.size() > 0;
+      allow delete: if esAdmin();
     }
   }
 }

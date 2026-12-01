@@ -40,6 +40,123 @@ html {
     min-height: calc(100vh - 136px);
 }
 
+/* Buscador */
+.cbf-search {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 28rem;
+    margin: 0 1rem;
+}
+
+.cbf-search input {
+    width: 100%;
+    border: 1px solid #e5e7eb;
+    border-radius: 9999px;
+    padding: 0.4rem 1rem;
+    font-size: 0.85rem;
+    outline: none;
+    background: #ffffff;
+    color: #1f2937;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cbf-search input:focus {
+    border-color: var(--cbf-red);
+    box-shadow: 0 0 0 3px rgba(127, 29, 29, 0.1);
+}
+
+.cbf-results {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+    max-height: 50vh;
+    overflow-y: auto;
+    z-index: 60;
+}
+
+.cbf-results.hidden {
+    display: none;
+}
+
+.cbf-result {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 0.6rem 0.85rem;
+    border: none;
+    background: transparent;
+    border-bottom: 1px solid #f3f4f6;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.cbf-result:last-child {
+    border-bottom: none;
+}
+
+.cbf-result:hover,
+.cbf-result:focus {
+    background: var(--cbf-red-light);
+    outline: none;
+}
+
+.cbf-result .r-cap {
+    color: var(--cbf-red);
+    font-weight: 700;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.cbf-result .r-snip {
+    color: #4b5563;
+    display: block;
+    margin-top: 2px;
+    line-height: 1.4;
+}
+
+.cbf-mark {
+    background: var(--cbf-hl);
+    color: inherit;
+    padding: 0 1px;
+    border-radius: 2px;
+}
+
+body.dark-reader .cbf-search input {
+    background: #1f2937 !important;
+    border-color: #374151 !important;
+    color: #e2e8f0 !important;
+}
+
+body.dark-reader .cbf-results {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+}
+
+body.dark-reader .cbf-result {
+    border-color: #334155 !important;
+}
+
+body.dark-reader .cbf-result:hover,
+body.dark-reader .cbf-result:focus {
+    background: #374151 !important;
+}
+
+body.dark-reader .cbf-result .r-snip {
+    color: #cbd5e1 !important;
+}
+
+body.dark-reader .cbf-mark {
+    background: #a16207 !important;
+    color: #ffffff !important;
+}
+
 /* Sidebar Índice */
 .cbf-toc {
     position: sticky;

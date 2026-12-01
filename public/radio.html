@@ -82,6 +82,12 @@
                 </div>
 
                 <audio id="audio-player" class="hidden"></audio>
+
+                <div id="radio-buffering" class="hidden absolute inset-0 z-20 flex items-center justify-center bg-black/40 rounded-3xl">
+                    <div class="w-10 h-10 border-4 border-white/30 border-t-white rounded-full animate-spin"></div>
+                </div>
+
+                <p id="radio-msg" class="hidden relative z-10 mt-4 text-center text-sm font-bold text-red-100 bg-black/30 border border-white/10 px-4 py-2 rounded-xl"></p>
             </section>
 
             <!-- GRILLA DE PROGRAMACIÓN -->
@@ -132,17 +138,9 @@
         </div>
     </main>
 
-    <!-- Botón Volver Arriba -->
-    <button id="back-to-top"
-        class="fixed bottom-8 right-8 bg-red-900 text-white p-4 rounded-full shadow-2xl opacity-0 pointer-events-none transition-all duration-300 hover:bg-red-800 hover:scale-110 z-40"
-        aria-label="Volver arriba">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
-        </svg>
-    </button>
-
     <script src="js/footer.js"></script>
     <script type="module" src="js/radio.js"></script>
+    <script src="js/mini-player.js"></script>
     <script src="js/script.js"></script>
 </body>
 

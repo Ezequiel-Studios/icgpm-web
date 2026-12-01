@@ -1,5 +1,5 @@
 // Service Worker para ICGPM (PWA)
-const CACHE_NAME = 'icgpm-cache-v3';
+const CACHE_NAME = 'icgpm-cache-v7';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -12,6 +12,9 @@ const ASSETS_TO_CACHE = [
   './css/style.css',
   './css/tailwind.css',
   './css/confesion.css',
+  './fonts/plus-jakarta-sans-latin.woff2',
+  './fonts/lora-latin.woff2',
+  './fonts/lora-latin-italic.woff2',
   './js/script.js',
   './js/navbar.js',
   './js/footer.js',
@@ -25,7 +28,11 @@ const ASSETS_TO_CACHE = [
   './js/biblia-parser.js',
   './js/admin.js',
   './js/firebase-config.js',
+  './js/new-sermon-banner.js',
   './imagenes/logo.png',
+  './imagenes/icon-192.png',
+  './imagenes/icon-512.png',
+  './imagenes/icon-maskable-512.png',
   './manifest.json'
 ];
 

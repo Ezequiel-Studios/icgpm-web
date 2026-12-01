@@ -196,8 +196,8 @@ function renderAdminCanciones() {
             </div>
             <div class="flex items-center gap-1 sm:gap-2 shrink-0">
                 <a href="${escapeHtml(c.link)}" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-red-700 p-2 text-xs font-bold hidden sm:inline">Link ↗</a>
-                <button type="button" class="btn-editar-cancion text-gray-500 hover:text-gray-900 p-2 rounded-lg hover:bg-gray-200 transition" data-index="${i}" title="Editar">✏️</button>
-                <button type="button" class="btn-borrar-cancion text-gray-500 hover:text-red-700 p-2 rounded-lg hover:bg-red-50 transition" data-index="${i}" title="Eliminar">🗑️</button>
+                <button type="button" class="btn-editar-cancion text-gray-500 hover:text-gray-900 p-2 rounded-lg hover:bg-gray-200 transition" data-index="${i}" title="Editar" aria-label="Editar canción ${escapeHtml(c.titulo)}">✏️</button>
+                <button type="button" class="btn-borrar-cancion text-gray-500 hover:text-red-700 p-2 rounded-lg hover:bg-red-50 transition" data-index="${i}" title="Eliminar" aria-label="Eliminar canción ${escapeHtml(c.titulo)}">🗑️</button>
             </div>
         </div>
     `).join('');
@@ -229,8 +229,8 @@ function renderAdminSeries() {
                     <button type="button" class="btn-agregar-predica bg-white hover:bg-gray-100 text-red-900 border border-red-900/30 text-xs px-3 py-2 rounded-lg font-bold transition flex items-center gap-1" data-serie-id="${s.id}">
                         <span>+</span> Prédica
                     </button>
-                    <button type="button" class="btn-editar-serie text-gray-500 hover:text-gray-900 p-2 rounded-lg hover:bg-gray-200 transition" data-index="${idx}" title="Editar Serie">✏️</button>
-                    <button type="button" class="btn-borrar-serie text-gray-500 hover:text-red-700 p-2 rounded-lg hover:bg-red-50 transition" data-index="${idx}" title="Eliminar Serie">🗑️</button>
+                    <button type="button" class="btn-editar-serie text-gray-500 hover:text-gray-900 p-2 rounded-lg hover:bg-gray-200 transition" data-index="${idx}" title="Editar Serie" aria-label="Editar serie ${escapeHtml(s.titulo)}">✏️</button>
+                    <button type="button" class="btn-borrar-serie text-gray-500 hover:text-red-700 p-2 rounded-lg hover:bg-red-50 transition" data-index="${idx}" title="Eliminar Serie" aria-label="Eliminar serie ${escapeHtml(s.titulo)}">🗑️</button>
                 </div>
             </div>
 
@@ -245,8 +245,8 @@ function renderAdminSeries() {
                                 <span class="text-gray-500 text-xs block sm:inline sm:ml-2">📖 ${escapeHtml(p.pasaje)} • 📅 ${escapeHtml(p.fecha)}</span>
                             </div>
                             <div class="flex items-center gap-1 shrink-0">
-                                <button type="button" class="btn-editar-predica text-xs text-gray-500 hover:text-gray-900 font-bold px-2 py-1" data-serie-id="${s.id}" data-predica-index="${pIdx}">Editar</button>
-                                <button type="button" class="btn-borrar-predica text-xs text-red-700 hover:text-red-900 font-bold px-2 py-1" data-serie-id="${s.id}" data-predica-index="${pIdx}">Borrar</button>
+                                <button type="button" class="btn-editar-predica text-xs text-gray-500 hover:text-gray-900 font-bold px-2 py-1" data-serie-id="${s.id}" data-predica-index="${pIdx}" aria-label="Editar prédica ${escapeHtml(p.titulo)}">Editar</button>
+                                <button type="button" class="btn-borrar-predica text-xs text-red-700 hover:text-red-900 font-bold px-2 py-1" data-serie-id="${s.id}" data-predica-index="${pIdx}" aria-label="Eliminar prédica ${escapeHtml(p.titulo)}">Borrar</button>
                             </div>
                         </div>
                     `).join('')}
@@ -274,8 +274,8 @@ function renderAdminRadio() {
                 </div>
             </div>
             <div class="flex items-center gap-1 sm:gap-2 shrink-0">
-                <button type="button" class="btn-editar-radio text-gray-500 hover:text-gray-900 p-2 rounded-lg hover:bg-gray-200 transition" data-index="${idx}" title="Editar">✏️</button>
-                <button type="button" class="btn-borrar-radio text-gray-500 hover:text-red-700 p-2 rounded-lg hover:bg-red-50 transition" data-index="${idx}" title="Eliminar">🗑️</button>
+                <button type="button" class="btn-editar-radio text-gray-500 hover:text-gray-900 p-2 rounded-lg hover:bg-gray-200 transition" data-index="${idx}" title="Editar" aria-label="Editar bloque ${escapeHtml(p.titulo)}">✏️</button>
+                <button type="button" class="btn-borrar-radio text-gray-500 hover:text-red-700 p-2 rounded-lg hover:bg-red-50 transition" data-index="${idx}" title="Eliminar" aria-label="Eliminar bloque ${escapeHtml(p.titulo)}">🗑️</button>
             </div>
         </div>
     `).join('');
