@@ -1,6 +1,11 @@
 import { db } from "./firebase-config.js";
 import { collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+function escapeHtml(str) {
+    if (str == null) return '';
+    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
 // Calcula la fecha del próximo domingo (o del domingo actual si hoy es domingo)
 function obtenerInfoDomingo() {
     const hoy = new Date();
@@ -91,8 +96,8 @@ async function cargarCancionesPublicas() {
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
                             </div>
                             <div class="min-w-0">
-                                <h4 class="font-bold text-gray-900 truncate text-sm md:text-base">${tema.titulo}</h4>
-                                <p class="text-xs text-gray-500 truncate">${tema.artista}</p>
+                                <h4 class="font-bold text-gray-900 truncate text-sm md:text-base">${escapeHtml(tema.titulo)}</h4>
+                                <p class="text-xs text-gray-500 truncate">${escapeHtml(tema.artista)}</p>
                             </div>
                         </div>
                         <div class="flex items-center gap-2 shrink-0">
@@ -102,15 +107,24 @@ async function cargarCancionesPublicas() {
                             </div>
                         </div>
                     </div>
-                    <div id="video-${index}" class="accordion-content bg-black" data-link="${tema.link}"></div>
+                    <div id="video-${index}" class="accordion-content bg-black" data-link="${escapeHtml(tema.link)}"></div>
                 </div>
             `).join('');
         } else {
             if (seccionDomingo) seccionDomingo.style.display = 'none';
+            listaContainer.innerHTML = `<div class="text-center py-10 text-gray-500 text-sm">
+                <p class="text-2xl mb-2">🎵</p>
+                <p class="font-bold">No hay canciones cargadas para este domingo.</p>
+                <p class="text-xs mt-1">Volvé pronto para la lista de alabanzas.</p>
+            </div>`;
         }
     } catch (error) {
         console.error("Error al cargar canciones:", error);
         if (seccionDomingo) seccionDomingo.style.display = 'none';
+        listaContainer.innerHTML = `<div class="text-center py-8 text-red-700 text-sm">
+            <p class="font-bold">No se pudo cargar la lista de canciones.</p>
+            <p class="text-xs mt-1">Reintentá más tarde.</p>
+        </div>`;
     }
 }
 

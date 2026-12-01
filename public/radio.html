@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/tailwind.css">
+    <title>ICGPM - Radio 24/7</title>
+    <meta name="description" content="Iglesia Cristiana de la Gracia Puerto Madryn - Radio Online">
+    <meta name="theme-color" content="#7f1d1d">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="imagenes/logo.png">
+    <meta property="og:title" content="ICGPM - Radio 24/7">
+    <meta property="og:description"
+        content="Radio Online de la Iglesia Cristiana de la Gracia Puerto Madryn. Alabanzas, prédicas y devocionales continuos.">
+    <meta property="og:image" content="https://icgpm-oficial.web.app/imagenes/logo.png">
+    <meta property="og:url" content="https://icgpm-oficial.web.app/radio.html">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/png" href="imagenes/logo.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-gray-50 text-gray-900 font-sans flex flex-col min-h-screen overflow-x-hidden">
+
+    <script src="js/navbar.js"></script>
+
+    <!-- Encabezado de Página -->
+    <header class="relative overflow-hidden text-white pt-32 pb-12 px-6 text-center shadow-lg"
+        style="background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 50%, #b91c1c 100%);">
+        <div class="absolute inset-0 opacity-10"
+            style="background-image: radial-gradient(circle at 20% 50%, white 1px, transparent 1px), radial-gradient(circle at 80% 80%, white 1px, transparent 1px); background-size: 50px 50px;">
+        </div>
+        <div class="relative z-10">
+            <h1 class="text-3xl md:text-5xl font-bold mb-3 drop-shadow-lg">Radio Online 24/7</h1>
+            <p class="text-red-100 text-base md:text-lg font-light">Alabanzas, devocionales y enseñanzas continuas</p>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="flex-grow pt-10 pb-20 px-4 md:px-6 bg-gray-50">
+        <div class="container mx-auto max-w-4xl space-y-8">
+
+            <!-- REPRODUCTOR EN VIVO -->
+            <section
+                class="bg-gradient-to-br from-red-950 via-red-900 to-gray-900 text-white p-6 sm:p-10 rounded-3xl shadow-xl border border-red-800/40 relative overflow-hidden">
+                <div
+                    class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+                    <div class="space-y-2 flex-1">
+                        <div
+                            class="inline-flex items-center gap-2 bg-red-500/20 text-red-300 border border-red-500/30 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                            <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+                            <span class="w-2 h-2 rounded-full bg-red-500 -ml-4"></span>
+                            Transmisión en Vivo
+                        </div>
+                        <h2 id="radio-current-title" class="text-2xl sm:text-3xl font-black">Cargando transmisión...
+                        </h2>
+                        <p id="radio-current-desc" class="text-red-200 text-sm">Sintonizando programación del momento
+                        </p>
+                        <p id="radio-next-info" class="text-xs text-gray-400 italic pt-1"></p>
+                    </div>
+
+                    <!-- Botón Play/Pausa y Control de Volumen -->
+                    <div class="shrink-0 flex flex-col items-center gap-3">
+                        <button type="button" id="btn-radio-toggle"
+                            class="w-20 h-20 bg-white text-red-950 hover:bg-red-50 hover:scale-105 active:scale-95 rounded-full shadow-2xl flex items-center justify-center text-3xl font-black transition cursor-pointer">
+                            ▶
+                        </button>
+                        <span id="radio-btn-label" class="text-xs font-bold text-red-200">Escuchar en Vivo</span>
+
+                        <div class="flex items-center gap-2 bg-black/30 backdrop-blur-sm px-3 py-1.5 rounded-full mt-1 border border-white/10">
+                            <button id="btn-volume-mute" type="button" class="text-red-200 hover:text-white transition focus:outline-none" aria-label="Silenciar o activar sonido">
+                                <svg id="icon-vol-high" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M11 5L6 9H2v6h4l5 4V5z"/>
+                                </svg>
+                                <svg id="icon-vol-mute" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H2v-6h3.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z m11-4l4 4m0-4l-4 4"/>
+                                </svg>
+                            </button>
+                            <input type="range" id="radio-volume" min="0" max="1" step="0.05" value="1" class="w-20 h-1 accent-red-400 bg-white/20 rounded-lg cursor-pointer" aria-label="Volumen">
+                        </div>
+                    </div>
+                </div>
+
+                <audio id="audio-player" class="hidden"></audio>
+            </section>
+
+            <!-- GRILLA DE PROGRAMACIÓN -->
+            <section class="space-y-4">
+                <div class="flex justify-between items-center px-1">
+                    <div>
+                        <h3 class="text-xl font-black text-gray-900">Programación del Día</h3>
+                        <p class="text-xs text-gray-500">Horarios en hora local de Argentina</p>
+                    </div>
+                    <span id="reloj-actual"
+                        class="font-mono text-xs font-bold bg-white border border-gray-200 px-3 py-1.5 rounded-xl shadow-sm">--:--
+                        hs</span>
+                </div>
+
+                <div id="radio-schedule-list"
+                    class="bg-white rounded-2xl shadow-sm border border-gray-200 divide-y divide-gray-100 overflow-hidden">
+                    <!-- Skeleton mientras carga -->
+                    <div class="animate-pulse p-4 flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
+                            <div class="w-16 h-6 bg-gray-200 rounded-lg shrink-0"></div>
+                            <div class="space-y-2 flex-1">
+                                <div class="w-48 h-4 bg-gray-200 rounded"></div>
+                                <div class="w-32 h-3 bg-gray-100 rounded"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animate-pulse p-4 flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
+                            <div class="w-16 h-6 bg-gray-200 rounded-lg shrink-0"></div>
+                            <div class="space-y-2 flex-1">
+                                <div class="w-40 h-4 bg-gray-200 rounded"></div>
+                                <div class="w-24 h-3 bg-gray-100 rounded"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animate-pulse p-4 flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
+                            <div class="w-16 h-6 bg-gray-200 rounded-lg shrink-0"></div>
+                            <div class="space-y-2 flex-1">
+                                <div class="w-52 h-4 bg-gray-200 rounded"></div>
+                                <div class="w-36 h-3 bg-gray-100 rounded"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Botón Volver Arriba -->
+    <button id="back-to-top"
+        class="fixed bottom-8 right-8 bg-red-900 text-white p-4 rounded-full shadow-2xl opacity-0 pointer-events-none transition-all duration-300 hover:bg-red-800 hover:scale-110 z-40"
+        aria-label="Volver arriba">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+        </svg>
+    </button>
+
+    <script src="js/footer.js"></script>
+    <script type="module" src="js/radio.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

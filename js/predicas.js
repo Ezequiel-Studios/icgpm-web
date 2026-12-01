@@ -1,5 +1,11 @@
 import { db } from "./firebase-config.js";
 import { collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { initAudioPlayers } from "./audio-player.js";
+
+function escapeHtml(str) {
+    if (str == null) return '';
+    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
 
 // Notificación flotante (Toast)
 function mostrarToast(mensaje) {
@@ -63,6 +69,13 @@ async function cargarYRenderizarSeries() {
     try {
         const snapshot = await getDocs(collection(db, "series"));
         const seriesData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        // Ordenar por la prédica más reciente (fecha), de más nueva a más antigua
+        seriesData.sort((a, b) => {
+            const fechaA = (a.predicas || []).reduce((m, p) => (p.fecha && p.fecha > m ? p.fecha : m), '');
+            const fechaB = (b.predicas || []).reduce((m, p) => (p.fecha && p.fecha > m ? p.fecha : m), '');
+            if (fechaA && fechaB) return fechaB.localeCompare(fechaA);
+            return b.id.localeCompare(a.id);
+        });
 
         if (seriesData.length === 0) {
             contenedor.innerHTML = `<div class="bg-white rounded-2xl p-10 text-center text-gray-400 border border-gray-200">Pronto subiremos nuevas series de prédicas.</div>`;
@@ -76,7 +89,12 @@ async function cargarYRenderizarSeries() {
             statEl.textContent = `${seriesData.length} Series • ${totalSermones} Prédicas disponibles`;
         }
 
-        contenedor.innerHTML = seriesData.map(serie => {
+        const PAGE_SIZE = 6;
+        let visibleCount = PAGE_SIZE;
+
+        function renderSeries() {
+            const visibles = seriesData.slice(0, visibleCount);
+            contenedor.innerHTML = visibles.map(serie => {
             const predicas = serie.predicas || [];
             const totalPredicas = predicas.length;
             const textoBadge = `${totalPredicas} Prédica${totalPredicas !== 1 ? 's' : ''}`;
@@ -84,21 +102,22 @@ async function cargarYRenderizarSeries() {
             const audiosHtml = predicas.length === 0
                 ? `<p class="text-xs text-gray-400 text-center py-4 col-span-2">Esta serie aún no tiene audios cargados.</p>`
                 : predicas.map(p => `
-                    <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-200 flex flex-col gap-3">
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-200 flex flex-col gap-3" id="predica-${serie.id}-${p.numero}">
                         <div class="flex items-center justify-between gap-3">
                             <div class="flex items-center gap-3 min-w-0 flex-1">
                                 <div class="flex bg-red-50 text-red-900 font-black text-lg w-10 h-10 items-center justify-center rounded-full shrink-0">
                                     ${p.numero}
                                 </div>
                                 <div class="min-w-0 flex-1">
-                                    <h4 class="font-bold text-gray-900 text-sm md:text-base truncate">${p.titulo}</h4>
-                                    <p class="text-xs text-gray-500 truncate">${p.pasaje}</p>
+                                    <h4 class="font-bold text-gray-900 text-sm md:text-base truncate">${escapeHtml(p.titulo)}</h4>
+                                    <p class="text-xs text-gray-500 truncate">${escapeHtml(p.pasaje)}</p>
                                 </div>
                             </div>
-                            <div class="flex items-center gap-2 shrink-0">
-                                <span class="text-xs text-gray-400">${p.fecha}</span>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <button type="button" class="btn-favorito-predica p-2 rounded-lg text-gray-400 hover:text-yellow-500 transition" data-id="${p.numero}-${serie.titulo}" title="Favorito">☆</button>
+                                    <span class="text-xs text-gray-400">${p.fecha}</span>
                                 <button type="button" class="btn-compartir-predica p-2 rounded-lg text-gray-400 hover:text-red-900 hover:bg-red-50 transition"
-                                    data-titulo="${p.titulo}" data-serie="${serie.titulo || ''}" data-pasaje="${p.pasaje || ''}" title="Compartir prédica">
+                                     data-titulo="${p.titulo}" data-serie="${serie.titulo || ''}" data-pasaje="${p.pasaje || ''}" data-numero="${p.numero}" data-serieid="${serie.id}" title="Compartir prédica">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
                                     </svg>
@@ -124,10 +143,10 @@ async function cargarYRenderizarSeries() {
 
             return `
                 <div class="accordion-item group bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden serie-item"
-                     data-serie="${serie.titulo || ''}" data-predicador="${serie.predicador || ''}">
+                      data-serie="${serie.titulo || ''}" data-predicador="${serie.predicador || ''}" data-pasajes="${(serie.predicas || []).map(p => p.pasaje || '').join('|')}">
                     <div class="accordion-summary flex flex-col md:flex-row cursor-pointer bg-white hover:bg-gray-50 transition select-none">
                         <div class="w-full md:w-64 shrink-0 relative bg-gray-100 flex items-center justify-center overflow-hidden">
-                            <img src="${serie.portada || 'imagenes/logo.png'}" alt="Portada Serie"
+                            <img src="${serie.portada || 'imagenes/logo.png'}" alt="Portada Serie" loading="lazy"
                                 class="w-full aspect-video object-cover" loading="lazy"
                                 onerror="this.onerror=null;this.src='imagenes/logo.png';this.classList.add('p-6','object-contain');">
                             <div class="absolute bottom-2 right-2 bg-black/70 text-white text-xs px-2 py-1 rounded font-bold">
@@ -138,11 +157,11 @@ async function cargarYRenderizarSeries() {
                             <div class="flex justify-between items-center gap-4">
                                 <div>
                                     <h3 class="text-xl md:text-2xl font-bold text-gray-900 group-hover:text-red-900 transition leading-tight">
-                                        ${serie.titulo}
+                                        ${escapeHtml(serie.titulo)}
                                     </h3>
                                     <div class="flex items-center gap-4 mt-3 text-sm font-medium text-gray-500">
-                                        <span class="flex items-center gap-1">👤 ${serie.predicador}</span>
-                                        <span class="flex items-center gap-1">📅 ${serie.año}</span>
+                                        <span class="flex items-center gap-1">👤 ${escapeHtml(serie.predicador)}</span>
+                                        <span class="flex items-center gap-1">📅 ${escapeHtml(serie.año)}</span>
                                     </div>
                                 </div>
                                 <span class="accordion-arrow text-3xl text-gray-300 shrink-0">▼</span>
@@ -172,9 +191,22 @@ async function cargarYRenderizarSeries() {
             `;
         }).join('');
 
+        if (visibleCount < seriesData.length) {
+            contenedor.innerHTML += `<div class="text-center mt-6"><button id="btn-cargar-mas" class="bg-red-900 text-white px-6 py-3 rounded-full font-bold hover:bg-red-800 transition">Cargar más</button></div>`;
+        }
+
+        const btnCargarMas = document.getElementById('btn-cargar-mas');
+        if (btnCargarMas) {
+            btnCargarMas.addEventListener('click', () => {
+                visibleCount += PAGE_SIZE;
+                renderSeries();
+            });
+        }
+
         // Inicializar controles interactivos una vez renderizado
         inicializarInteractividadPredicas();
-
+    }
+    renderSeries();
     } catch (error) {
         console.error("Error al cargar series:", error);
         contenedor.innerHTML = `<div class="p-8 text-center text-red-700">Error al cargar las series.</div>`;
@@ -182,92 +214,7 @@ async function cargarYRenderizarSeries() {
 }
 
 function inicializarInteractividadPredicas() {
-    // 1. Reproductores de audio
-    document.querySelectorAll('.custom-audio-player').forEach(player => {
-        const audio = player.querySelector('audio');
-        const playBtn = player.querySelector('.audio-play-btn');
-        const playIcon = player.querySelector('.play-icon');
-        const pauseIcon = player.querySelector('.pause-icon');
-        const progressBar = player.querySelector('.audio-progress-bar');
-        const progressFill = player.querySelector('.audio-progress-fill');
-        const timeDisplay = player.querySelector('.audio-time');
-        const loadingDisplay = player.querySelector('.audio-loading');
-
-        let isDragging = false;
-
-        audio.addEventListener('loadstart', () => {
-            if (loadingDisplay) loadingDisplay.classList.add('active');
-            if (timeDisplay) timeDisplay.style.display = 'none';
-        });
-        audio.addEventListener('loadeddata', () => {
-            if (loadingDisplay) loadingDisplay.classList.remove('active');
-            if (timeDisplay) timeDisplay.style.display = 'block';
-        });
-
-        playBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            if (audio.paused) {
-                document.querySelectorAll('audio').forEach(a => {
-                    if (a !== audio) {
-                        a.pause();
-                        const otherPlayer = a.closest('.custom-audio-player');
-                        if (otherPlayer) {
-                            otherPlayer.querySelector('.play-icon').classList.remove('hidden');
-                            otherPlayer.querySelector('.pause-icon').classList.add('hidden');
-                        }
-                    }
-                });
-                audio.play();
-                playIcon.classList.add('hidden');
-                pauseIcon.classList.remove('hidden');
-            } else {
-                audio.pause();
-                playIcon.classList.remove('hidden');
-                pauseIcon.classList.add('hidden');
-            }
-        });
-
-        audio.addEventListener('timeupdate', () => {
-            if (audio.duration && !isDragging) {
-                const percent = (audio.currentTime / audio.duration) * 100;
-                progressFill.style.width = percent + '%';
-                timeDisplay.textContent = formatTime(audio.currentTime) + ' / ' + formatTime(audio.duration);
-            }
-        });
-
-        const updateScrub = (clientX) => {
-            const rect = progressBar.getBoundingClientRect();
-            let percent = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-            progressFill.style.width = (percent * 100) + '%';
-            if (audio.duration) {
-                timeDisplay.textContent = formatTime(percent * audio.duration) + ' / ' + formatTime(audio.duration);
-            }
-            return percent;
-        };
-
-        progressBar.addEventListener('mousedown', (e) => {
-            isDragging = true;
-            updateScrub(e.clientX);
-            const onMouseMove = (moveEv) => updateScrub(moveEv.clientX);
-            const onMouseUp = (upEv) => {
-                isDragging = false;
-                if (audio.duration) audio.currentTime = updateScrub(upEv.clientX) * audio.duration;
-                document.removeEventListener('mousemove', onMouseMove);
-                document.removeEventListener('mouseup', onMouseUp);
-            };
-            document.addEventListener('mousemove', onMouseMove);
-            document.addEventListener('mouseup', onMouseUp);
-        });
-
-        audio.addEventListener('ended', () => {
-            playIcon.classList.remove('hidden');
-            pauseIcon.classList.add('hidden');
-            progressFill.style.width = '0%';
-            isDragging = false;
-        });
-    });
-
-    // 2. Acordeones de Series
+    initAudioPlayers();
     document.querySelectorAll('.accordion-item').forEach(item => {
         const summary = item.querySelector('.accordion-summary');
         const content = item.querySelector('.accordion-content');
@@ -295,7 +242,7 @@ function inicializarInteractividadPredicas() {
             const titulo = btn.getAttribute('data-titulo') || '';
             const serie = btn.getAttribute('data-serie') || '';
             const pasaje = btn.getAttribute('data-pasaje') || '';
-            const url = window.location.href;
+            const url = `${window.location.origin}${window.location.pathname}#predica-${btn.getAttribute('data-serieid') || ''}-${btn.getAttribute('data-numero') || ''}`;
 
             const shareData = {
                 title: `${titulo} - ${serie}`,
@@ -313,33 +260,62 @@ function inicializarInteractividadPredicas() {
         });
     });
 
-    // 4. Buscador en tiempo real
+    // 5. Favoritos
+    const favs = new Set(JSON.parse(localStorage.getItem('predicas-favs') || '[]'));
+    document.querySelectorAll('.btn-favorito-predica').forEach(btn => {
+        const id = btn.getAttribute('data-id');
+        if (favs.has(id)) btn.textContent = '★';
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (favs.has(id)) { favs.delete(id); btn.textContent = '☆'; }
+            else { favs.add(id); btn.textContent = '★'; }
+            localStorage.setItem('predicas-favs', JSON.stringify([...favs]));
+        });
+    });
     const searchInput = document.getElementById('search-series');
-    if (searchInput) {
-        const serieItems = document.querySelectorAll('.serie-item');
-        const noResultsMsg = document.getElementById('no-results-message');
+    const libroSelect = document.getElementById('filter-libro');
+    const serieItems = document.querySelectorAll('.serie-item');
+    const noResultsMsg = document.getElementById('no-results-message');
 
-        searchInput.addEventListener('input', (e) => {
-            const searchTerm = e.target.value.toLowerCase().trim();
-            let visibleCount = 0;
-
-            serieItems.forEach(item => {
-                const serie = (item.getAttribute('data-serie') || '').toLowerCase();
-                const predicador = (item.getAttribute('data-predicador') || '').toLowerCase();
-
-                if (serie.includes(searchTerm) || predicador.includes(searchTerm)) {
-                    item.style.display = 'block';
-                    visibleCount++;
-                } else {
-                    item.style.display = 'none';
-                }
-            });
-
-            if (noResultsMsg) {
-                noResultsMsg.style.display = visibleCount === 0 ? 'block' : 'none';
-            }
+    // Poblar filtro de libros a partir de los pasajes existentes
+    const libros = new Set();
+    serieItems.forEach(item => {
+        (item.getAttribute('data-pasajes') || '').split('|').forEach(p => {
+            const m = p.trim().match(/^([0-9]*\s*[A-Za-zÁÉÍÓÚáéíóúñÑ]+)/);
+            if (m && m[1]) libros.add(m[1].trim());
+        });
+    });
+    if (libroSelect) {
+        [...libros].sort().forEach(l => {
+            const opt = document.createElement('option');
+            opt.value = l.toLowerCase();
+            opt.textContent = l;
+            libroSelect.appendChild(opt);
         });
     }
+
+    function aplicarFiltros() {
+        const searchTerm = (searchInput ? searchInput.value : '').toLowerCase().trim();
+        const libro = libroSelect ? libroSelect.value : '';
+        let visibleCount = 0;
+        serieItems.forEach(item => {
+            const serie = (item.getAttribute('data-serie') || '').toLowerCase();
+            const predicador = (item.getAttribute('data-predicador') || '').toLowerCase();
+            const pasajes = (item.getAttribute('data-pasajes') || '').toLowerCase();
+            const matchSearch = !searchTerm || serie.includes(searchTerm) || predicador.includes(searchTerm);
+            const matchLibro = !libro || pasajes.includes(libro);
+            if (matchSearch && matchLibro) {
+                item.style.display = 'block';
+                visibleCount++;
+            } else {
+                item.style.display = 'none';
+            }
+        });
+        if (noResultsMsg) noResultsMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+
+    if (searchInput) searchInput.addEventListener('input', aplicarFiltros);
+    if (libroSelect) libroSelect.addEventListener('change', aplicarFiltros);
 }
 
 function formatTime(seconds) {

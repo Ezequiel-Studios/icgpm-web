@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#7f1d1d">
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="imagenes/logo.png">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/tailwind.css">
     <link rel="icon" type="image/png" href="imagenes/logo.png">
     <title>Página no encontrada</title>
 </head>
@@ -28,5 +28,8 @@
         </a>
     </div>
 
+    <script>
+        if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+    </script>
 </body>
 </html>

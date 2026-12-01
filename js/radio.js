@@ -7,6 +7,11 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 let programas = [];
+
+function escapeHtml(str) {
+    if (str == null) return '';
+    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
 let bloqueActual = null;
 let siguienteBloque = null;
 let isPlaying = false;
@@ -65,6 +70,13 @@ function aplicarVolumen(nuevoVolumen) {
 
 // Cargar la grilla desde Firestore
 async function cargarGrilla() {
+    if (scheduleContainer) {
+        scheduleContainer.innerHTML = `<div class="animate-pulse space-y-3 p-4">
+            <div class="h-12 bg-gray-200 rounded"></div>
+            <div class="h-12 bg-gray-200 rounded"></div>
+            <div class="h-12 bg-gray-200 rounded"></div>
+        </div>`;
+    }
     try {
         const q = query(collection(db, "radio"), orderBy("hora", "asc"));
         const snapshot = await getDocs(q);
@@ -247,10 +259,10 @@ function renderGrilla() {
         return `
             <div class="p-4 flex items-center justify-between gap-4 transition ${filaBg}">
                 <div class="flex items-center gap-3 sm:gap-4 min-w-0">
-                    <span class="px-2.5 py-1 rounded-lg font-mono text-xs shrink-0 ${badgeBg}">${p.hora} hs</span>
+                    <span class="px-2.5 py-1 rounded-lg font-mono text-xs shrink-0 ${badgeBg}">${escapeHtml(p.hora)} hs</span>
                     <div class="min-w-0">
-                        <h4 class="text-gray-900 truncate text-sm sm:text-base">${p.titulo}</h4>
-                        <p class="text-xs text-gray-500 truncate">${p.descripcion || p.tipo.toUpperCase()}</p>
+                        <h4 class="text-gray-900 truncate text-sm sm:text-base">${escapeHtml(p.titulo)}</h4>
+                        <p class="text-xs text-gray-500 truncate">${escapeHtml(p.descripcion || p.tipo.toUpperCase())}</p>
                     </div>
                 </div>
                 ${esActivo ? '<span class="text-xs font-black text-red-900 px-2 py-1 bg-red-100 rounded-lg shrink-0 animate-pulse">AL AIRE</span>' : ''}
@@ -262,7 +274,8 @@ function renderGrilla() {
 // Eventos de botones
 btnToggle?.addEventListener('click', () => {
     if (!bloqueActual || !bloqueActual.audioUrl) {
-        alert("El bloque actual no tiene un audio asignado todavía.");
+        const __msg = document.getElementById('radio-msg');
+        if (__msg) { __msg.textContent = "El bloque actual no tiene un audio asignado todavía."; __msg.classList.remove('hidden'); setTimeout(() => __msg.classList.add('hidden'), 4000); }
         return;
     }
 
@@ -298,7 +311,18 @@ btnMute?.addEventListener('click', () => {
     });
 });
 
-// Inicialización
+// Actualizar barra de progreso del audio en vivo
+function actualizarProgresoRadio() {
+    const fill = document.getElementById('radio-progress-fill');
+    const player = activePlayer;
+    if (!fill || !player || !player.duration) return;
+    const percent = (player.currentTime / player.duration) * 100;
+    fill.style.width = percent + '%';
+}
+
+[primaryAudio, secondaryAudio].forEach(p => {
+    if (p) p.addEventListener('timeupdate', actualizarProgresoRadio);
+});
 document.addEventListener('DOMContentLoaded', () => {
     actualizarUIVolumen();
     actualizarReloj();
@@ -310,3 +334,5 @@ document.addEventListener('DOMContentLoaded', () => {
     // Chequea si corresponde cambiar de bloque cada 15 segundos (en vez de re-renderizar todo cada 1s)
     setInterval(actualizarSintonizador, 15000);
 });
+
+const __buf = document.getElementById('radio-buffering'); [primaryAudio, secondaryAudio].forEach(a => { if(!a) return; a.addEventListener('waiting', ()=>{ if(__buf) __buf.classList.remove('hidden'); }); a.addEventListener('playing', ()=>{ if(__buf) __buf.classList.add('hidden'); }); a.addEventListener('canplay', ()=>{ if(__buf) __buf.classList.add('hidden'); }); });

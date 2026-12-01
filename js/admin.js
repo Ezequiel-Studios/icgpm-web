@@ -73,6 +73,17 @@ async function cargarSeries() {
 let accionAEjecutar = null;
 let dragSrcIndex = null;
 
+// Escapa HTML para evitar XSS al renderizar datos de Firestore
+function escapeHtml(str) {
+    if (str == null) return '';
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
 // ==========================================
 //   NOTIFICACIONES (TOASTS)
 // ==========================================
@@ -85,6 +96,8 @@ function mostrarToast(mensaje, tipo = 'exito') {
     const icono = tipo === 'exito' ? '✓' : '⚠️';
 
     toast.className = `toast-item flex items-center gap-3 px-5 py-3 rounded-xl shadow-xl border-l-4 text-sm font-bold ${colorClass}`;
+    toast.setAttribute('role', 'status');
+    toast.setAttribute('aria-live', 'polite');
     toast.innerHTML = `<span>${icono}</span><span>${mensaje}</span>`;
 
     container.appendChild(toast);
@@ -177,12 +190,12 @@ function renderAdminCanciones() {
                 <span class="text-gray-300 hover:text-gray-600 text-sm cursor-grab select-none">☰</span>
                 <span class="w-7 h-7 rounded-full bg-red-50 text-red-900 font-black text-xs flex items-center justify-center shrink-0">${i + 1}</span>
                 <div class="min-w-0">
-                    <h4 class="font-bold text-gray-900 truncate text-sm sm:text-base">${c.titulo}</h4>
-                    <p class="text-xs text-gray-500 truncate">${c.artista}</p>
+                    <h4 class="font-bold text-gray-900 truncate text-sm sm:text-base">${escapeHtml(c.titulo)}</h4>
+                    <p class="text-xs text-gray-500 truncate">${escapeHtml(c.artista)}</p>
                 </div>
             </div>
             <div class="flex items-center gap-1 sm:gap-2 shrink-0">
-                <a href="${c.link}" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-red-700 p-2 text-xs font-bold hidden sm:inline">Link ↗</a>
+                <a href="${escapeHtml(c.link)}" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-red-700 p-2 text-xs font-bold hidden sm:inline">Link ↗</a>
                 <button type="button" class="btn-editar-cancion text-gray-500 hover:text-gray-900 p-2 rounded-lg hover:bg-gray-200 transition" data-index="${i}" title="Editar">✏️</button>
                 <button type="button" class="btn-borrar-cancion text-gray-500 hover:text-red-700 p-2 rounded-lg hover:bg-red-50 transition" data-index="${i}" title="Eliminar">🗑️</button>
             </div>
@@ -203,10 +216,10 @@ function renderAdminSeries() {
         <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
             <div class="p-4 sm:p-5 bg-gray-50 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div class="flex items-center gap-4 min-w-0 flex-1 cursor-pointer toggle-serie-accordion" data-index="${idx}">
-                    <img src="${s.portada || 'imagenes/logo.png'}" alt="Portada" class="w-16 h-12 object-cover rounded-lg border border-gray-300 shrink-0">
+                    <img src="${escapeHtml(s.portada || 'imagenes/logo.png')}" alt="Portada" class="w-16 h-12 object-cover rounded-lg border border-gray-300 shrink-0">
                     <div class="min-w-0 flex-1">
-                        <h3 class="font-bold text-gray-900 text-base sm:text-lg truncate">${s.titulo}</h3>
-                        <p class="text-xs text-gray-500">👤 ${s.predicador} • 📅 ${s.año} • <span class="font-bold text-red-900">${s.predicas.length} prédica(s)</span></p>
+                        <h3 class="font-bold text-gray-900 text-base sm:text-lg truncate">${escapeHtml(s.titulo)}</h3>
+                        <p class="text-xs text-gray-500">👤 ${escapeHtml(s.predicador)} • 📅 ${escapeHtml(s.año)} • <span class="font-bold text-red-900">${s.predicas.length} prédica(s)</span></p>
                     </div>
                     <span class="text-gray-400 text-xs font-bold px-2 py-1 bg-white border border-gray-200 rounded-lg shrink-0">
                         Ver audios ▼
@@ -228,8 +241,8 @@ function renderAdminSeries() {
             : s.predicas.map((p, pIdx) => `
                         <div class="py-2.5 px-3 flex justify-between items-center text-sm hover:bg-gray-50 rounded-lg transition">
                             <div class="min-w-0 mr-2">
-                                <span class="font-bold text-gray-900 text-xs sm:text-sm">#${p.numero} ${p.titulo}</span>
-                                <span class="text-gray-500 text-xs block sm:inline sm:ml-2">📖 ${p.pasaje} • 📅 ${p.fecha}</span>
+                                <span class="font-bold text-gray-900 text-xs sm:text-sm">#${escapeHtml(p.numero)} ${escapeHtml(p.titulo)}</span>
+                                <span class="text-gray-500 text-xs block sm:inline sm:ml-2">📖 ${escapeHtml(p.pasaje)} • 📅 ${escapeHtml(p.fecha)}</span>
                             </div>
                             <div class="flex items-center gap-1 shrink-0">
                                 <button type="button" class="btn-editar-predica text-xs text-gray-500 hover:text-gray-900 font-bold px-2 py-1" data-serie-id="${s.id}" data-predica-index="${pIdx}">Editar</button>
@@ -256,8 +269,8 @@ function renderAdminRadio() {
             <div class="flex items-center gap-3 sm:gap-4 min-w-0">
                 <span class="px-2.5 py-1 rounded-lg bg-red-50 text-red-900 font-mono font-bold text-xs shrink-0">${p.hora} hs</span>
                 <div class="min-w-0">
-                    <h4 class="font-bold text-gray-900 truncate text-sm sm:text-base">${p.titulo}</h4>
-                    <p class="text-xs text-gray-500 truncate">${p.tipo.toUpperCase()} ${p.descripcion ? '• ' + p.descripcion : ''}</p>
+                    <h4 class="font-bold text-gray-900 truncate text-sm sm:text-base">${escapeHtml(p.titulo)}</h4>
+                    <p class="text-xs text-gray-500 truncate">${escapeHtml(p.tipo.toUpperCase())} ${p.descripcion ? '• ' + escapeHtml(p.descripcion) : ''}</p>
                 </div>
             </div>
             <div class="flex items-center gap-1 sm:gap-2 shrink-0">
@@ -363,6 +376,20 @@ function inicializarEventos() {
             artista: document.getElementById('cancion-artista').value.trim(),
             link: document.getElementById('cancion-link').value.trim()
         };
+
+        const tituloInput = document.getElementById('cancion-titulo');
+        if (!data.titulo) {
+            if (tituloInput) {
+                tituloInput.classList.add('border-red-500');
+                tituloInput.setAttribute('aria-invalid', 'true');
+            }
+            mostrarToast('El título es obligatorio', 'alerta');
+            return;
+        }
+        if (tituloInput) {
+            tituloInput.classList.remove('border-red-500');
+            tituloInput.removeAttribute('aria-invalid');
+        }
 
         try {
             if (idx >= 0) {
@@ -667,7 +694,6 @@ function inicializarEventos() {
     document.getElementById('predica-audio-file')?.addEventListener('change', (e) => {
         const file = e.target.files[0];
         if (file) {
-            document.getElementById('predica-audio').value = URL.createObjectURL(file);
             mostrarToast(`Audio "${file.name}" seleccionado`);
         }
     });
@@ -846,3 +872,4 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 });
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(() => {}); }

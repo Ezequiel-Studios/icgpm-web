@@ -1,0 +1,5 @@
+import { Config } from "@remotion/cli/config";
+import path from "path";
+
+Config.setPublicDir(path.join(__dirname, "public"));
+Config.setChromiumOpenGlRenderer("angle");

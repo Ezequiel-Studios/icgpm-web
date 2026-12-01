@@ -1,5 +1,5 @@
 // Service Worker para ICGPM (PWA)
-const CACHE_NAME = 'icgpm-cache-v1';
+const CACHE_NAME = 'icgpm-cache-v3';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -7,8 +7,24 @@ const ASSETS_TO_CACHE = [
   './radio.html',
   './historia.html',
   './confesion.html',
+  './admin.html',
   './404.html',
   './css/style.css',
+  './css/tailwind.css',
+  './css/confesion.css',
+  './js/script.js',
+  './js/navbar.js',
+  './js/footer.js',
+  './js/mini-player.js',
+  './js/audio-player.js',
+  './js/canciones.js',
+  './js/predicas.js',
+  './js/radio.js',
+  './js/confesion.js',
+  './js/confesion-data.js',
+  './js/biblia-parser.js',
+  './js/admin.js',
+  './js/firebase-config.js',
   './imagenes/logo.png',
   './manifest.json'
 ];
@@ -40,14 +56,28 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  // Solo interceptar peticiones GET dentro del mismo origen
   if (event.request.method !== 'GET') return;
   if (!event.request.url.startsWith(self.location.origin)) return;
+
+  // Network-first para HTML (navegación), cache-first para el resto
+  const isHtml = event.request.headers.get('accept')?.includes('text/html');
+
+  if (isHtml) {
+    event.respondWith(
+      fetch(event.request).then((networkResponse) => {
+        if (networkResponse && networkResponse.status === 200) {
+          const clone = networkResponse.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        }
+        return networkResponse;
+      }).catch(() => caches.match(event.request).then((c) => c || caches.match('./index.html')))
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
       if (cachedResponse) {
-        // Devuelve cache y actualiza en segundo plano
         fetch(event.request).then((networkResponse) => {
           if (networkResponse && networkResponse.status === 200) {
             caches.open(CACHE_NAME).then((cache) => cache.put(event.request, networkResponse));
@@ -55,7 +85,13 @@ self.addEventListener('fetch', (event) => {
         }).catch(() => {});
         return cachedResponse;
       }
-      return fetch(event.request);
+      return fetch(event.request).then((networkResponse) => {
+        if (networkResponse && networkResponse.status === 200) {
+          const clone = networkResponse.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        }
+        return networkResponse;
+      }).catch(() => caches.match('./index.html'));
     })
   );
 });
