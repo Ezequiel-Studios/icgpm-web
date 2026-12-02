@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/tailwind.css">
+    <title>ICGPM - Prédicas</title>
+    <meta name="description" content="Iglesia Cristiana de la Gracia Puerto Madryn - Prédicas">
+    <meta name="theme-color" content="#7f1d1d">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="imagenes/logo.png">
+    <meta property="og:title" content="ICGPM - Prédicas">
+    <meta property="og:description"
+        content="Iglesia Cristiana de la Gracia Puerto Madryn. Reuniones: Domingos 10hs y Miércoles 18hs.">
+    <meta property="og:image" content="https://icgpm-oficial.web.app/imagenes/logo.png">
+    <meta property="og:url" content="https://icgpm-oficial.web.app/predicas.html">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/png" href="imagenes/logo.png">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-gray-50 text-gray-900 font-sans flex flex-col min-h-screen overflow-x-hidden">
+
+    <script src="js/navbar.js"></script>
+
+    <header class="relative overflow-hidden text-white pt-32 pb-12 px-6 text-center shadow-lg"
+        style="background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 50%, #b91c1c 100%);">
+        <div class="absolute inset-0 opacity-10"
+            style="background-image: radial-gradient(circle at 20% 50%, white 1px, transparent 1px), radial-gradient(circle at 80% 80%, white 1px, transparent 1px); background-size: 50px 50px;">
+        </div>
+        <div class="relative z-10">
+            <h1 class="text-3xl md:text-5xl font-bold mb-3 drop-shadow-lg">Nuestras Series</h1>
+            <p class="text-red-100 text-base md:text-lg font-light mb-6">Escucha nuestras enseñanzas bíblicas</p>
+            <div class="max-w-md mx-auto">
+                <input type="text" id="search-series" placeholder="Buscar por serie o predicador..."
+                    class="w-full px-5 py-3 rounded-full text-gray-900 font-medium shadow-lg focus:outline-none focus:ring-4 focus:ring-red-300 transition">
+                <select id="filter-libro" aria-label="Filtrar por libro bíblico"
+                    class="w-full mt-3 px-5 py-3 rounded-full text-gray-900 font-medium shadow-lg focus:outline-none focus:ring-4 focus:ring-red-300 transition">
+                    <option value="">Todos los libros</option>
+                </select>
+            </div>
+
+            <!-- Conteo de material -->
+            <div id="predicas-stats" class="flex justify-center items-center gap-2 mt-4 text-xs font-bold text-red-200">
+                <span class="bg-black/20 backdrop-blur-sm px-3.5 py-1 rounded-full border border-white/10" id="stat-series-count">
+                    Series disponibles en audio
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow pt-10 pb-20 px-4 md:px-6 bg-gray-50">
+        <div class="container mx-auto max-w-5xl">
+            <div id="contenedor-series" class="space-y-6">
+                <!-- Las series se inyectan automáticamente desde js/predicas.js -->
+            </div>
+
+            <div id="no-results-message" style="display: none;" class="text-center py-16 px-4">
+                <div class="inline-flex bg-gray-100 p-4 rounded-full mb-4">
+                    <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-bold text-gray-900">No se encontraron coincidencias</h3>
+                <p class="text-gray-500 mt-1">Intenta buscar por otro nombre de serie o predicador.</p>
+            </div>
+        </div>
+    </main>
+
+    <div id="toast-container"></div>
+
+    <script src="js/footer.js"></script>
+
+    <script type="module" src="js/predicas.js"></script>
+    <script src="js/mini-player.js"></script>
+    <script type="module" src="js/site-config.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

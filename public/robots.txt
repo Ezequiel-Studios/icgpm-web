@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://icgpm-oficial.web.app/sitemap.xml

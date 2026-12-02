@@ -1,0 +1,14 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function esAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'admin@icgpm.com';
+    }
+
+    match /{allPaths=**} {
+      allow read: if true;
+      allow write: if esAdmin();
+    }
+  }
+}

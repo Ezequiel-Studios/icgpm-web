@@ -137,6 +137,16 @@ document.addEventListener("DOMContentLoaded", () => {
         if (n > 1) pg.appendChild(renderNavBtn("prev", n - 1, "← Anterior"));
         if (n < C.length) pg.appendChild(renderNavBtn("next", n + 1, "Siguiente →"));
 
+        const shareBtn = document.createElement("button");
+        shareBtn.className = "cbf-nav-btn";
+        shareBtn.textContent = "Compartir";
+        shareBtn.addEventListener("click", () => {
+            const url = `${location.origin}${location.pathname}#cap-${n}`;
+            if (navigator.share) navigator.share({ title: `Confesión 1689 - Cap. ${n}`, url }).catch(() => {});
+            else { navigator.clipboard.writeText(url).then(() => alert("Enlace copiado")); }
+        });
+        pg.appendChild(shareBtn);
+
         Array.from(tocLinks.children).forEach(a => {
             const on = Number(a.dataset.n) === n;
             a.classList.toggle("on", on);
@@ -148,10 +158,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
         pg.classList.remove("pager-hidden");
         lastScrollY = 0;
+        try { localStorage.setItem("cbf-last-cap", n); } catch (e) { }
     }
 
     function sincronizarRuta() {
-        const m = location.hash.match(/^#cap-(\d+)(?:-par-(\d+)(?:-(?:nota-\d+|aparte))?)?$/);
+        let hash = location.hash;
+        if (!hash) {
+            try {
+                const last = localStorage.getItem("cbf-last-cap");
+                if (last) hash = `#cap-${last}`;
+            } catch (e) { }
+        }
+        const m = hash.match(/^#cap-(\d+)(?:-par-(\d+)(?:-(?:nota-\d+|aparte))?)?$/);
         const n = m ? Math.min(C.length, Math.max(1, Number(m[1]))) : 1;
 
         if (n !== cur) mostrarCapitulo(n);
@@ -188,13 +206,44 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (btnCapitulos) {
         btnCapitulos.onclick = () => document.body.classList.toggle("menu-capitulos-abierto");
+
+    const searchInput = document.getElementById("confesion-search");
+    if (searchInput) {
+        searchInput.addEventListener("input", (e) => {
+            const term = e.target.value.toLowerCase().trim();
+            tocLinks.querySelectorAll("a").forEach(a => {
+                const txt = a.textContent.toLowerCase();
+                a.style.display = (!term || txt.includes(term)) ? "" : "none";
+            });
+        });
+    }
     }
     if (scrim) {
         scrim.onclick = () => document.body.classList.remove("menu-capitulos-abierto");
     }
 
-    window.addEventListener("hashchange", sincronizarRuta);
-    sincronizarRuta();
+    // Barra de progreso de lectura
+    const progressBar = document.createElement('div');
+    progressBar.style.cssText = 'position:fixed;top:0;left:0;height:3px;background:#7f1d1d;z-index:9999;transition:width 0.1s;width:0%';
+    document.body.appendChild(progressBar);
+    window.addEventListener('scroll', () => {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = h > 0 ? (window.scrollY / h) * 100 : 0;
+        progressBar.style.width = pct + '%';
+    }, { passive: true });
+
+    // Navegación por teclado entre capítulos
+    window.addEventListener("keydown", (e) => {
+        if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+        if (e.key === "ArrowLeft" && cur > 1) {
+            location.hash = `#cap-${cur - 1}`;
+        } else if (e.key === "ArrowRight" && cur < C.length) {
+            location.hash = `#cap-${cur + 1}`;
+        }
+    });
+
+    // Guardar posición de lectura
+    try { localStorage.setItem("cbf-last-cap", cur); } catch (e) { }
 
     // Detección de scroll en el pager
     lastScrollY = window.scrollY;
@@ -217,4 +266,14 @@ document.addEventListener("DOMContentLoaded", () => {
             ticking = true;
         }
     }, { passive: true });
+
+    // Inicializar mostrando el primer capítulo
+    sincronizarRuta();
+
+    // También escuchar cambios en el hash de la URL
+    window.addEventListener('hashchange', sincronizarRuta);
 });
+
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+}

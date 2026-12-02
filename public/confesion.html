@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/tailwind.css">
+    <title>ICGPM - Confesión Bautista de Fe de 1689</title>
+    <meta name="description" content="Iglesia Cristiana de la Gracia Puerto Madryn - Confesión Bautista de Fe de 1689">
+    <meta name="theme-color" content="#7f1d1d">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="imagenes/logo.png">
+    <meta property="og:title" content="ICGPM - Confesión 1689">
+    <meta property="og:description" content="Confesión Bautista de Fe de 1689 con referencias bíblicas interactivas.">
+    <meta property="og:image" content="https://icgpm-oficial.web.app/imagenes/logo.png">
+    <meta property="og:url" content="https://icgpm-oficial.web.app/confesion.html">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/png" href="imagenes/logo.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/confesion.css">
+</head>
+
+<body class="bg-gray-50 text-gray-900 font-sans flex flex-col min-h-screen overflow-x-hidden">
+
+    <script src="js/navbar.js"></script>
+
+    <!-- Barra de control del lector (Capítulos + Tamaño de fuente) -->
+    <div class="cbf-subbar pt-20">
+        <div class="container mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+            <button id="menu-capitulos-btn" class="cbf-btn flex items-center gap-2 md:hidden">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7" />
+                </svg>
+                <span>Capítulos</span>
+            </button>
+            <span class="text-xs md:text-sm font-bold text-gray-700 tracking-tight hidden lg:inline">
+                Confesión Bautista de Fe de 1689
+            </span>
+            <div class="cbf-search">
+                <input type="search" id="confesion-search" placeholder="Buscar en la Confesión..."
+                    aria-label="Buscar en el texto de la Confesión" autocomplete="off">
+                <div id="confesion-results" class="cbf-results hidden" role="listbox" aria-label="Resultados de búsqueda"></div>
+            </div>
+            <div class="flex items-center gap-2 ml-auto">
+                <a href="docs/lbcos.pdf" target="_blank" rel="noopener noreferrer"
+                    class="cbf-btn hidden sm:inline-flex items-center gap-1" title="Ver el PDF de la Confesión">📄 PDF</a>
+                <div class="h-4 w-px bg-gray-200 mx-1 hidden sm:block"></div>
+                <span class="text-xs text-gray-400 font-medium mr-1 hidden sm:inline">Tamaño:</span>
+                <button id="menos" class="cbf-btn font-mono" title="Reducir tamaño de letra">A−</button>
+                <button id="mas" class="cbf-btn font-mono" title="Aumentar tamaño de letra">A+</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Layout del Lector: Índice + Contenido -->
+    <div class="cbf-wrap flex-grow">
+        <aside id="toc" class="cbf-toc" aria-label="Índice de capítulos">
+            <div class="px-3 py-2 mb-1 border-b border-gray-100 flex items-center justify-between">
+                <span class="text-xs font-bold text-red-900 uppercase tracking-wider">32 Capítulos</span>
+                <span class="text-[11px] text-gray-400">Doctrina</span>
+            </div>
+            <nav id="toc-links"></nav>
+        </aside>
+
+        <main class="cbf-main">
+            <article id="art" class="cbf-article">
+                <noscript>Para leer la Confesión se necesita activar JavaScript.</noscript>
+            </article>
+            <nav id="pager" class="cbf-pager" aria-label="Navegación entre capítulos"></nav>
+        </main>
+    </div>
+
+    <div id="cbf-scrim" class="cbf-scrim"></div>
+
+    <!-- Modal para Versículos Bíblicos -->
+    <div id="modal-versiculo" class="cbf-modal-backdrop hidden" aria-hidden="true" role="dialog">
+        <div class="cbf-modal-card">
+            <div class="cbf-modal-header">
+                <div>
+                    <span class="cbf-modal-tag">Reina Valera 1960</span>
+                    <h3 id="modal-cita-titulo" class="cbf-modal-title">Cita Bíblica</h3>
+                </div>
+                <button id="modal-cerrar-btn" class="cbf-modal-close" aria-label="Cerrar ventana">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div id="modal-texto-contenido" class="cbf-modal-body">
+                Cargando texto...
+            </div>
+        </div>
+    </div>
+
+    <script src="js/mini-player.js"></script>
+    <script src="js/script.js"></script>
+    <script type="module" src="js/site-config.js"></script>
+    <script src="js/confesion-data.js"></script>
+    <script src="js/biblia-parser.js"></script>
+    <script src="js/confesion.js"></script>
+</body>
+
+</html>
