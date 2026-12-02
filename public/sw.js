@@ -1,8 +1,9 @@
 // Service Worker para ICGPM (PWA)
-const CACHE_NAME = 'icgpm-cache-v7';
+const CACHE_NAME = 'icgpm-cache-v18';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
+  './ofrendar.html',
   './predicas.html',
   './radio.html',
   './historia.html',

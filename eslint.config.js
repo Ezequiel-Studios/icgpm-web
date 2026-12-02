@@ -1,2 +1,12 @@
 import js from "@eslint/js";
-export default [js.configs.recommended];
+import globals from "globals";
+
+export default [
+    js.configs.recommended,
+    {
+        files: ["js/**/*.js", "public/js/**/*.js"],
+        languageOptions: {
+            globals: globals.browser,
+        },
+    },
+];

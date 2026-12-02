@@ -430,3 +430,27 @@ details>summary::-webkit-details-marker {
     transform: translateY(-4px);
     box-shadow: 0 12px 28px -5px rgba(0, 0, 0, 0.08);
 }
+
+#contacto {
+    padding-bottom: 6rem;
+}
+
+@media (min-width: 768px) {
+    #contacto {
+        padding-bottom: 2rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .wa-link {
+        width: 3.25rem;
+        height: 3.25rem;
+        padding: 0;
+        justify-content: center;
+        gap: 0;
+    }
+
+    .wa-link span {
+        display: none;
+    }
+}

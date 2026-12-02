@@ -69,38 +69,6 @@ document.addEventListener('DOMContentLoaded', () => {
         yearSpan.textContent = new Date().getFullYear();
     }
 
-    // --- 5. MODO OSCURO GLOBAL ---
-    // Botón flotante creado dinámicamente
-    const btnDark = document.createElement('button');
-    btnDark.id = 'btn-dark-mode';
-    btnDark.className = 'flex items-center justify-center w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-800 transition-all border border-gray-200';
-    btnDark.setAttribute('aria-label', 'Alternar modo oscuro');
-    const navContainer = document.querySelector('nav .hidden.md\\:flex.items-center.gap-4') || document.querySelector('nav .flex.items-center.gap-4');
-    if (navContainer) {
-        navContainer.insertBefore(btnDark, navContainer.firstChild);
-    } else {
-        btnDark.className = 'fixed bottom-8 right-8 z-[9999] bg-gray-900 text-white p-3 rounded-full shadow-2xl hover:scale-110 transition-all border-2 border-white';
-        document.body.appendChild(btnDark);
-    }
-
-    let isDark = false;
-    try {
-        const stored = localStorage.getItem('icgpm-dark-mode');
-        if (stored !== null) {
-            isDark = stored === 'true';
-        }
-        // Siempre arranca en modo claro por defecto, el usuario elige si quiere oscuro
-    } catch (e) { }
-    function aplicarDark(dark) {
-        isDark = dark;
-        document.documentElement.classList.toggle('dark', dark);
-        document.body.classList.toggle('dark-mode', dark);
-        btnDark.textContent = dark ? '☀️' : '🌙';
-        try { localStorage.setItem('icgpm-dark-mode', dark); } catch (e) { }
-    }
-    aplicarDark(isDark);
-    btnDark.addEventListener('click', () => aplicarDark(!isDark));
-
     // --- 4. REGISTRO DE SERVICE WORKER (PWA) ---
     if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js')

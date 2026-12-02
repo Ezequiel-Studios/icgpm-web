@@ -9,8 +9,10 @@
 import { db, auth, storage } from "./firebase-config.js";
 import {
     collection,
-    getDocs,
     doc,
+    getDoc,
+    setDoc,
+    getDocs,
     addDoc,
     updateDoc,
     deleteDoc,
@@ -66,7 +68,6 @@ async function cargarSeries() {
         renderAdminSeries();
     } catch (error) {
         console.error("Error al cargar series:", error);
-        mostrarToast("Error al cargar series de la base de datos", "alerta");
     }
 }
 
