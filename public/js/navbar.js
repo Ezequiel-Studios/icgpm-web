@@ -3,10 +3,10 @@
  * Genera e inserta la navegación completa sin usar document.write()
  */
 
-(function() {
+(function () {
     const navbarHTML = `
     <button id="mobile-menu-button"
-        class="md:hidden fixed top-4 right-6 w-12 h-12 flex flex-col justify-center items-center gap-1.5 focus:outline-none rounded-full bg-white/80 backdrop-blur-sm shadow-sm hover:bg-white transition-colors z-[100]"
+        class="lg:hidden fixed top-4 right-6 w-12 h-12 flex flex-col justify-center items-center gap-1.5 focus:outline-none rounded-full bg-white/80 backdrop-blur-sm shadow-sm hover:bg-white transition-colors z-[100]"
         aria-label="Abrir Menú">
         <span class="hamburger-line block w-6 h-0.5 bg-red-900 rounded-full"></span>
         <span class="hamburger-line block w-6 h-0.5 bg-red-900 rounded-full"></span>
@@ -21,7 +21,7 @@
                 <span class="text-2xl font-black text-red-900 tracking-tighter">ICGPM</span>
             </a>
 
-            <div class="hidden md:flex space-x-8 font-medium text-sm uppercase tracking-wide" id="desktop-nav-links">
+            <div class="hidden lg:flex space-x-8 font-medium text-sm uppercase tracking-wide" id="desktop-nav-links">
                 <a href="index.html" data-page="index.html" class="nav-link text-gray-600 hover:text-red-800 transition">Inicio</a>
                 <a href="predicas.html" data-page="predicas.html" class="nav-link text-gray-600 hover:text-red-800 transition">Prédicas</a>
                 <a href="radio.html" data-page="radio.html" class="nav-link text-gray-600 hover:text-red-800 transition">Radio</a>
@@ -30,7 +30,7 @@
                 <a href="ofrendar.html" data-page="ofrendar.html" class="nav-link text-gray-600 hover:text-red-800 transition">Ofrendar</a>
             </div>
 
-            <div class="hidden md:flex items-center gap-4">
+            <div class="hidden lg:flex items-center gap-4">
                 <a href="https://wa.me/5492804199888" target="_blank"
                     class="flex items-center gap-2 bg-green-600 text-white px-5 py-2 rounded-full font-bold hover:bg-green-700 transition shadow-lg shadow-green-100 wa-link">
                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">

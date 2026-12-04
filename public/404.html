@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,26 +11,33 @@
     <link rel="icon" type="image/png" href="imagenes/logo.png">
     <title>Página no encontrada</title>
 </head>
-<body class="bg-gray-50 h-screen flex flex-col items-center justify-center text-center px-4">
-    
-    <h1 class="text-9xl font-black text-red-900 opacity-20 select-none">404</h1>
-    
-    <div class="-mt-12 relative z-10">
-        <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-3">¡Vaya! Algo salió mal</h2>
-        <p class="text-gray-600 text-lg mb-8 max-w-md mx-auto">
-            La página que buscas no existe, ha sido movida o el enlace está roto.
-        </p>
 
-        <a href="index.html" class="inline-flex items-center gap-2 bg-red-900 text-white px-8 py-3 rounded-full font-bold hover:bg-red-800 transition shadow-lg hover:shadow-xl transform hover:-translate-y-1">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
-            </svg>
-            Volver al Inicio
-        </a>
-    </div>
+<body class="bg-gray-50 text-gray-900 font-sans flex flex-col min-h-screen overflow-x-hidden">
 
-    <script>
-        if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
-    </script>
+    <script src="js/navbar.js"></script>
+
+    <main class="flex-1 flex flex-col items-center justify-center text-center px-4 py-16 md:py-24">
+        <h1 class="text-9xl font-black text-red-900 opacity-20 select-none">404</h1>
+
+        <div class="-mt-12 relative z-10">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">¡Vaya! Algo salió mal</h2>
+            <p class="text-gray-600 text-lg mb-10 max-w-md mx-auto">
+                La página que buscas no existe, ha sido movida o el enlace está roto.
+            </p>
+
+            <a href="index.html"
+                class="inline-flex items-center gap-2 bg-red-900 text-white px-8 py-3 rounded-full font-bold hover:bg-red-800 transition shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                    stroke="currentColor" class="w-5 h-5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+                </svg>
+                Volver al Inicio
+            </a>
+        </div>
+    </main>
+
+    <script src="js/footer.js"></script>
+    <script src="js/script.js"></script>
 </body>
+
 </html>

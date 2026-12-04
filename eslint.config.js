@@ -4,7 +4,7 @@ import globals from "globals";
 export default [
     js.configs.recommended,
     {
-        files: ["js/**/*.js", "public/js/**/*.js"],
+        files: ["public/js/**/*.js"],
         languageOptions: {
             globals: globals.browser,
         },

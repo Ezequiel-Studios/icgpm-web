@@ -1,5 +1,9 @@
 export function initAudioPlayers() {
     document.querySelectorAll('.custom-audio-player').forEach(player => {
+        // La destacada vive fuera del contenedor de series y sobrevive a los
+        // re-renders: no duplicar sus listeners cuando se pulsa "Cargar más".
+        if (player.dataset.audioInit) return;
+        player.dataset.audioInit = '1';
         const audio = player.querySelector('audio');
         const playBtn = player.querySelector('.audio-play-btn');
         const playIcon = player.querySelector('.play-icon');
@@ -20,8 +24,20 @@ export function initAudioPlayers() {
             if (timeDisplay) timeDisplay.style.display = 'block';
         });
 
+        // Los audios nacen con preload="none" y data-src (ítem 5): cargar el
+        // src justo al apretar play. El pointerdown corre antes del clic, así
+        // el mini-player (que escucha el clic en fase de captura) ya ve el src.
+        function ensureSrc() {
+            if (!audio.src && audio.dataset.src) {
+                audio.src = audio.dataset.src;
+                audio.preload = 'metadata';
+            }
+        }
+        playBtn.addEventListener('pointerdown', ensureSrc);
+
         playBtn.addEventListener('click', (e) => {
             e.stopPropagation();
+            ensureSrc();
             if (audio.paused) {
                 document.querySelectorAll('audio').forEach(a => {
                     if (a !== audio) {

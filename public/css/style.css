@@ -454,3 +454,81 @@ details>summary::-webkit-details-marker {
         display: none;
     }
 }
+
+/* --- COPIAR ALIAS/CBU CON UN TOQUE (ofrendar) --- */
+.copy-value {
+    user-select: all;
+}
+
+/* --- FOCO VISIBLE (accesibilidad, navegación con teclado) --- */
+:focus-visible {
+    outline: 3px solid #991b1b;
+    outline-offset: 2px;
+}
+
+/* --- MINI-PLAYER: no tapar WhatsApp ni "volver arriba" --- */
+/* La barra del mini-player mide ~56px de alto y tiene z-index 9998; cuando
+   está visible, los dos botones flotantes suben por encima de ella. */
+body.mini-player-visible #back-to-top {
+    bottom: 76px;
+    z-index: 9999;
+}
+
+body.mini-player-visible a.wa-link.fixed {
+    bottom: 72px;
+    z-index: 9999;
+}
+
+/* El banner de prédica nueva también quedaba tapado por la barra: sube igual.
+   El banner fija su posición con estilo inline, por eso el !important. */
+body.mini-player-visible #new-sermon-banner {
+    bottom: 76px !important;
+}
+
+/* --- ANIMACIÓN DE APARICIÓN AL HACER SCROLL --- */
+/* Solo se oculta cuando el JS está activo (html.js); sin JS todo se ve normal. */
+html.js .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .6s ease, transform .6s ease;
+}
+
+html.js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.js .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* --- HERO CON ZOOM LENTO (KEN BURNS) --- */
+/* Capa propia con la foto del hero; el texto y el overlay quedan quietos. */
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('../imagenes/fondo_inicio2.webp');
+    background-size: cover;
+    background-position: center;
+    animation: hero-zoom 25s ease-in-out infinite alternate;
+}
+
+@keyframes hero-zoom {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-bg {
+        animation: none;
+    }
+}
