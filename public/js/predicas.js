@@ -60,6 +60,65 @@ function renderizarSkeletonSeries(contenedor) {
     `;
 }
 
+// Cargar los audios de una serie solo cuando se abre (los <audio> nacen
+// con preload="none" y data-src, sin src, para no pedir nada al cargar).
+function cargarAudiosDeSerie(content) {
+    if (!content) return;
+    content.querySelectorAll('audio[data-src]').forEach(a => {
+        if (!a.src) {
+            a.src = a.dataset.src;
+            a.preload = 'metadata';
+            a.load();
+        }
+    });
+}
+
+// Tarjeta destacada con la última prédica (reproductor siempre visible)
+function renderDestacada(serie, p) {
+    return `
+    <section class="bg-white rounded-2xl shadow-md border border-red-100 overflow-hidden" aria-label="Última prédica">
+        <div class="bg-red-900 text-white px-5 py-3 flex items-center justify-between gap-3">
+            <span class="text-xs font-black uppercase tracking-widest">✦ Última prédica</span>
+            <span class="text-xs text-red-200">${escapeHtml(p.fecha || '')}</span>
+        </div>
+        <div class="p-5 md:p-6">
+            <p class="text-xs font-bold text-red-900 uppercase tracking-wider">${escapeHtml(serie.titulo || '')}</p>
+            <h3 class="text-xl md:text-2xl font-bold text-gray-900 leading-tight mt-1">${escapeHtml(p.titulo)}</h3>
+            <p class="text-sm text-gray-500 mt-1">${escapeHtml(p.pasaje || '')}${serie.predicador ? ' · ' + escapeHtml(serie.predicador) : ''}</p>
+            <div class="sermon-card mt-4" id="predica-destacada-${serie.id}-${p.numero}">
+                <h4 class="sr-only">${escapeHtml(p.titulo)}</h4>
+                <div class="custom-audio-player">
+                    <audio data-src="${p.audioUrl}" class="hidden" preload="none"></audio>
+                    <button class="audio-play-btn" aria-label="Reproducir">
+                        <svg viewBox="0 0 24 24" class="play-icon"><path d="M8 5v14l11-7z" /></svg>
+                        <svg viewBox="0 0 24 24" class="pause-icon hidden"><path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z" /></svg>
+                    </button>
+                    <div class="audio-progress-container">
+                        <div class="audio-progress-bar">
+                            <div class="audio-progress-fill"><div class="progress-knob"></div></div>
+                        </div>
+                        <div class="audio-time">0:00 / 0:00</div>
+                        <div class="audio-loading">Cargando...</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 mt-3">
+                    <button type="button" class="btn-compartir-predica p-2 rounded-lg text-gray-400 hover:text-red-900 hover:bg-red-50 transition flex items-center gap-1"
+                         data-titulo="${escapeHtml(p.titulo)}" data-serie="${escapeHtml(serie.titulo || '')}" data-pasaje="${escapeHtml(p.pasaje || '')}" data-numero="${p.numero}" data-serieid="${serie.id}" title="Compartir prédica">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                        </svg>
+                        <span class="text-xs font-bold">Compartir</span>
+                    </button>
+                    <button type="button" class="btn-ver-serie px-3 py-2 rounded-lg text-xs font-bold text-red-900 hover:bg-red-50 transition"
+                        data-serieid="${serie.id}" data-numero="${p.numero}">
+                        Ver en la serie ↓
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>`;
+}
+
 async function cargarYRenderizarSeries() {
     const contenedor = document.getElementById('contenedor-series');
     if (!contenedor) return;
@@ -89,20 +148,32 @@ async function cargarYRenderizarSeries() {
             statEl.textContent = `${seriesData.length} Series • ${totalSermones} Prédicas disponibles`;
         }
 
+        // Última prédica destacada (la más reciente de todas las series)
+        const destacadaEl = document.getElementById('destacada');
+        if (destacadaEl) {
+            let latest = null;
+            seriesData.forEach(s => {
+                (s.predicas || []).forEach(p => {
+                    if (!latest || (p.fecha || '') > (latest.p.fecha || '')) latest = { s, p };
+                });
+            });
+            destacadaEl.innerHTML = latest ? renderDestacada(latest.s, latest.p) : '';
+        }
+
         const PAGE_SIZE = 6;
         let visibleCount = PAGE_SIZE;
 
         function renderSeries() {
             const visibles = seriesData.slice(0, visibleCount);
             contenedor.innerHTML = visibles.map(serie => {
-            const predicas = serie.predicas || [];
-            const totalPredicas = predicas.length;
-            const textoBadge = `${totalPredicas} Prédica${totalPredicas !== 1 ? 's' : ''}`;
+                const predicas = serie.predicas || [];
+                const totalPredicas = predicas.length;
+                const textoBadge = `${totalPredicas} Prédica${totalPredicas !== 1 ? 's' : ''}`;
 
-            const audiosHtml = predicas.length === 0
-                ? `<p class="text-xs text-gray-400 text-center py-4 col-span-2">Esta serie aún no tiene audios cargados.</p>`
-                : predicas.map(p => `
-                    <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-200 flex flex-col gap-3" id="predica-${serie.id}-${p.numero}">
+                const audiosHtml = predicas.length === 0
+                    ? `<p class="text-xs text-gray-400 text-center py-4 col-span-2">Esta serie aún no tiene audios cargados.</p>`
+                    : predicas.map(p => `
+                    <div class="sermon-card bg-white p-5 rounded-xl shadow-sm border border-gray-200 flex flex-col gap-3" id="predica-${serie.id}-${p.numero}">
                         <div class="flex items-center justify-between gap-3">
                             <div class="flex items-center gap-3 min-w-0 flex-1">
                                 <div class="flex bg-red-50 text-red-900 font-black text-lg w-10 h-10 items-center justify-center rounded-full shrink-0">
@@ -114,10 +185,10 @@ async function cargarYRenderizarSeries() {
                                 </div>
                             </div>
                                 <div class="flex items-center gap-2 shrink-0">
-                                    <button type="button" class="btn-favorito-predica p-2 rounded-lg text-gray-400 hover:text-yellow-500 transition" data-id="${p.numero}-${serie.titulo}" title="Favorito">☆</button>
+                                    <button type="button" class="btn-favorito-predica p-2 rounded-lg text-gray-400 hover:text-yellow-500 transition" data-id="${p.numero}-${escapeHtml(serie.titulo)}" title="Favorito">☆</button>
                                     <span class="text-xs text-gray-400">${p.fecha}</span>
                                 <button type="button" class="btn-compartir-predica p-2 rounded-lg text-gray-400 hover:text-red-900 hover:bg-red-50 transition"
-                                     data-titulo="${p.titulo}" data-serie="${serie.titulo || ''}" data-pasaje="${p.pasaje || ''}" data-numero="${p.numero}" data-serieid="${serie.id}" title="Compartir prédica">
+                                     data-titulo="${escapeHtml(p.titulo)}" data-serie="${escapeHtml(serie.titulo || '')}" data-pasaje="${escapeHtml(p.pasaje || '')}" data-numero="${p.numero}" data-serieid="${serie.id}" title="Compartir prédica">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
                                     </svg>
@@ -125,7 +196,7 @@ async function cargarYRenderizarSeries() {
                             </div>
                         </div>
                         <div class="custom-audio-player">
-                            <audio src="${p.audioUrl}" class="hidden" preload="metadata"></audio>
+                            <audio data-src="${p.audioUrl}" class="hidden" preload="none"></audio>
                             <button class="audio-play-btn" aria-label="Reproducir">
                                 <svg viewBox="0 0 24 24" class="play-icon"><path d="M8 5v14l11-7z" /></svg>
                                 <svg viewBox="0 0 24 24" class="pause-icon hidden"><path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z" /></svg>
@@ -141,10 +212,10 @@ async function cargarYRenderizarSeries() {
                     </div>
                 `).join('');
 
-            return `
+                return `
                 <div class="accordion-item group bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden serie-item"
                       data-serie="${serie.titulo || ''}" data-predicador="${serie.predicador || ''}" data-pasajes="${(serie.predicas || []).map(p => p.pasaje || '').join('|')}">
-                    <div class="accordion-summary flex flex-col md:flex-row cursor-pointer bg-white hover:bg-gray-50 transition select-none">
+                    <button type="button" class="accordion-summary flex flex-col md:flex-row cursor-pointer bg-white hover:bg-gray-50 transition select-none w-full text-left" aria-expanded="false">
                         <div class="w-full md:w-64 shrink-0 relative bg-gray-100 flex items-center justify-center overflow-hidden">
                             <img src="${serie.portada || 'imagenes/logo.png'}" alt="Portada Serie" loading="lazy"
                                 class="w-full aspect-video object-cover" loading="lazy"
@@ -160,14 +231,14 @@ async function cargarYRenderizarSeries() {
                                         ${escapeHtml(serie.titulo)}
                                     </h3>
                                     <div class="flex items-center gap-4 mt-3 text-sm font-medium text-gray-500">
-                                        <span class="flex items-center gap-1">👤 ${escapeHtml(serie.predicador)}</span>
-                                        <span class="flex items-center gap-1">📅 ${escapeHtml(serie.año)}</span>
+                                        <span class="flex items-center gap-1"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> ${escapeHtml(serie.predicador)}</span>
+                                        <span class="flex items-center gap-1"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> ${escapeHtml(serie.año)}</span>
                                     </div>
                                 </div>
                                 <span class="accordion-arrow text-3xl text-gray-300 shrink-0">▼</span>
                             </div>
                         </div>
-                    </div>
+                    </button>
                     <div class="accordion-content bg-gray-50 border-t border-gray-100">
                         ${serie.playlistYoutube ? `
                             <div class="mb-6">
@@ -189,24 +260,71 @@ async function cargarYRenderizarSeries() {
                     </div>
                 </div>
             `;
-        }).join('');
+            }).join('');
 
-        if (visibleCount < seriesData.length) {
-            contenedor.innerHTML += `<div class="text-center mt-6"><button id="btn-cargar-mas" class="bg-red-900 text-white px-6 py-3 rounded-full font-bold hover:bg-red-800 transition">Cargar más</button></div>`;
+            if (visibleCount < seriesData.length) {
+                contenedor.innerHTML += `<div class="text-center mt-6"><button id="btn-cargar-mas" class="bg-red-900 text-white px-6 py-3 rounded-full font-bold hover:bg-red-800 transition">Cargar más</button></div>`;
+            }
+
+            const btnCargarMas = document.getElementById('btn-cargar-mas');
+            if (btnCargarMas) {
+                btnCargarMas.addEventListener('click', () => {
+                    visibleCount += PAGE_SIZE;
+                    renderSeries();
+                });
+            }
+
+            // Inicializar controles interactivos una vez renderizado
+            inicializarInteractividadPredicas();
         }
 
-        const btnCargarMas = document.getElementById('btn-cargar-mas');
-        if (btnCargarMas) {
-            btnCargarMas.addEventListener('click', () => {
-                visibleCount += PAGE_SIZE;
-                renderSeries();
-            });
+        // Abrir una prédica concreta desde su enlace (#predica-SERIE-NUM), usado
+        // por la destacada, el banner de prédica nueva y los enlaces compartidos.
+        function abrirPredicaEnSerie(serieId, numero) {
+            let card = document.getElementById(`predica-${serieId}-${numero}`);
+            if (!card) {
+                // La serie puede estar fuera de las primeras 6: cargar más y reintentar
+                const idx = seriesData.findIndex(s => s.id === serieId);
+                if (idx === -1) return;
+                if (idx >= visibleCount) {
+                    visibleCount = idx + 1;
+                    renderSeries();
+                    card = document.getElementById(`predica-${serieId}-${numero}`);
+                }
+                if (!card) return;
+            }
+            const item = card.closest('.accordion-item');
+            if (!item) return;
+            const content = item.querySelector('.accordion-content');
+            const summary = item.querySelector('.accordion-summary');
+            const arrow = item.querySelector('.accordion-arrow');
+            if (content && !content.classList.contains('open')) {
+                document.querySelectorAll('.accordion-content').forEach(c => { if (c !== content) c.classList.remove('open'); });
+                document.querySelectorAll('.accordion-arrow').forEach(a => { if (a !== arrow) a.classList.remove('rotated'); });
+                document.querySelectorAll('.accordion-summary').forEach(s => s.setAttribute('aria-expanded', 'false'));
+                content.classList.add('open');
+                if (arrow) arrow.classList.add('rotated');
+                if (summary) summary.setAttribute('aria-expanded', 'true');
+                cargarAudiosDeSerie(content);
+            }
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
 
-        // Inicializar controles interactivos una vez renderizado
-        inicializarInteractividadPredicas();
-    }
-    renderSeries();
+        function abrirDesdeHash() {
+            const m = location.hash.match(/^#predica-(.+)-(\d+)$/);
+            if (m) abrirPredicaEnSerie(m[1], m[2]);
+        }
+
+        // Botón "Ver en la serie" de la destacada
+        document.addEventListener('click', (e) => {
+            const btn = e.target.closest('.btn-ver-serie');
+            if (!btn) return;
+            abrirPredicaEnSerie(btn.dataset.serieid, btn.dataset.numero);
+        });
+        window.addEventListener('hashchange', abrirDesdeHash);
+
+        renderSeries();
+        abrirDesdeHash();
     } catch (error) {
         console.error("Error al cargar series:", error);
         contenedor.innerHTML = `<div class="p-8 text-center text-red-700">Error al cargar las series.</div>`;
@@ -229,14 +347,24 @@ function inicializarInteractividadPredicas() {
                 document.querySelectorAll('.accordion-arrow').forEach(a => {
                     if (a !== arrow) a.classList.remove('rotated');
                 });
+                document.querySelectorAll('.accordion-summary').forEach(s => {
+                    if (s !== summary) s.setAttribute('aria-expanded', 'false');
+                });
                 content.classList.toggle('open', !isOpen);
                 arrow.classList.toggle('rotated', !isOpen);
+                summary.setAttribute('aria-expanded', String(!isOpen));
+                // Cargar los audios de la serie solo al abrirla (preload="none")
+                if (!isOpen) cargarAudiosDeSerie(content);
             });
         }
     });
 
     // 3. Compartir prédica (Web Share API o Portapapeles)
     document.querySelectorAll('.btn-compartir-predica').forEach(btn => {
+        // La destacada está fuera del contenedor y sobrevive a los re-renders:
+        // no duplicar su listener cuando se pulsa "Cargar más".
+        if (btn.dataset.init) return;
+        btn.dataset.init = '1';
         btn.addEventListener('click', (e) => {
             e.stopPropagation();
             const titulo = btn.getAttribute('data-titulo') || '';
@@ -251,7 +379,7 @@ function inicializarInteractividadPredicas() {
             };
 
             if (navigator.share) {
-                navigator.share(shareData).catch(() => {});
+                navigator.share(shareData).catch(() => { });
             } else {
                 navigator.clipboard.writeText(`${shareData.text} ${shareData.url}`)
                     .then(() => mostrarToast("¡Enlace copiado al portapapeles!"))
@@ -265,6 +393,8 @@ function inicializarInteractividadPredicas() {
     document.querySelectorAll('.btn-favorito-predica').forEach(btn => {
         const id = btn.getAttribute('data-id');
         if (favs.has(id)) btn.textContent = '★';
+        if (btn.dataset.init) return;
+        btn.dataset.init = '1';
         btn.addEventListener('click', (e) => {
             e.stopPropagation();
             if (favs.has(id)) { favs.delete(id); btn.textContent = '☆'; }

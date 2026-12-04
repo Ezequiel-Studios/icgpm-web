@@ -65,10 +65,12 @@
     <script src="js/navbar.js"></script>
 
     <section id="inicio"
-        class="relative min-h-screen flex items-center justify-center pt-20 pb-20 px-6 bg-cover bg-center bg-fixed"
-        style="background-image: url('imagenes/fondo_inicio2.png'); will-change: transform;" role="banner">
+        class="relative min-h-[80svh] md:min-h-screen flex items-center justify-center pt-16 pb-14 md:pt-20 md:pb-20 px-6 bg-cover bg-center bg-scroll md:bg-fixed"
+        style="background-image: url('imagenes/fondo_inicio2.webp');" role="banner">
 
-        <div class="absolute inset-0 bg-gradient-to-br from-red-900/90 via-red-900/85 to-red-800/80"></div>
+        <div class="hero-bg" aria-hidden="true"></div>
+
+        <div class="absolute inset-0 bg-gradient-to-br from-red-900/80 via-red-900/75 to-red-800/70"></div>
 
         <div class="container mx-auto text-center relative z-10 text-white animate-fadeInUp">
             <h1 class="text-3xl sm:text-4xl md:text-6xl font-bold mb-6 leading-tight max-w-5xl mx-auto">
@@ -98,7 +100,7 @@
         </div>
     </section>
 
-    <section id="horarios" class="py-24 bg-gray-50 px-6">
+    <section id="horarios" class="reveal py-24 bg-gray-50 px-6">
         <div class="container mx-auto max-w-5xl">
             <div class="text-center mb-16">
                 <h2 class="text-3xl md:text-4xl font-black text-red-900 uppercase tracking-tight">Reuniones Semanales
@@ -150,27 +152,34 @@
     </section>
 
     <!-- SECCIÓN: ¿QUIÉNES SOMOS? -->
-    <section id="nosotros" class="py-20 bg-white px-6 border-t border-gray-100">
+    <section id="nosotros" class="reveal py-20 bg-white px-6 border-t border-gray-100">
         <div class="container mx-auto max-w-5xl">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
                 <div class="md:col-span-7 space-y-5">
-                    <span class="inline-block bg-red-100 text-red-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                    <span
+                        class="inline-block bg-red-100 text-red-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
                         Bienvenidos a nuestra comunidad
                     </span>
                     <h2 class="text-3xl sm:text-4xl font-black text-gray-900 tracking-tight leading-tight">
                         Una iglesia centrada en Cristo y en la gracia del Evangelio
                     </h2>
                     <p class="text-gray-600 leading-relaxed text-base sm:text-lg">
-                        Somos una congregación cristiana en Puerto Madryn comprometida con la proclamación fiel de las Sagradas Escrituras, el crecimiento espiritual de cada creyente y el amor fraterno en Cristo Jesús.
+                        Somos una congregación cristiana en Puerto Madryn comprometida con la proclamación fiel de las
+                        Sagradas Escrituras, el crecimiento espiritual de cada creyente y el amor fraterno en Cristo
+                        Jesús.
                     </p>
                     <p class="text-gray-600 leading-relaxed text-sm sm:text-base">
-                        Creemos que la gracia de Dios transforma las vidas, restaura familias y nos une como un solo cuerpo para glorificar Su nombre en nuestra ciudad.
+                        Creemos que la gracia de Dios transforma las vidas, restaura familias y nos une como un solo
+                        cuerpo para glorificar Su nombre en nuestra ciudad.
                     </p>
                     <div class="pt-2 flex flex-wrap gap-4">
                         <a href="historia.html"
                             class="inline-flex items-center gap-2 bg-red-900 text-white px-6 py-3 rounded-xl font-bold hover:bg-red-800 transition shadow-md shadow-red-900/10 text-sm">
                             <span>Conocé nuestra historia</span>
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                            </svg>
                         </a>
                         <a href="confesion.html"
                             class="inline-flex items-center gap-2 bg-gray-100 text-gray-800 px-6 py-3 rounded-xl font-bold hover:bg-gray-200 transition text-sm">
@@ -180,12 +189,17 @@
                 </div>
 
                 <div class="md:col-span-5">
-                    <div class="relative bg-gradient-to-br from-red-950 to-red-900 text-white p-8 rounded-3xl shadow-xl overflow-hidden border border-red-800/30">
-                        <div class="absolute -right-6 -bottom-6 w-32 h-32 bg-red-800/30 rounded-full blur-2xl pointer-events-none"></div>
+                    <div
+                        class="relative bg-gradient-to-br from-red-950 to-red-900 text-white p-8 rounded-3xl shadow-xl overflow-hidden border border-red-800/30">
+                        <div
+                            class="absolute -right-6 -bottom-6 w-32 h-32 bg-red-800/30 rounded-full blur-2xl pointer-events-none">
+                        </div>
                         <div class="relative z-10 space-y-4">
-                            <span class="text-xs uppercase tracking-widest text-red-300 font-bold block">Nuestra Misión</span>
+                            <span class="text-xs uppercase tracking-widest text-red-300 font-bold block">Nuestra
+                                Misión</span>
                             <blockquote class="font-serif-bible italic text-xl sm:text-2xl text-red-100 leading-snug">
-                                "Porque por gracia sois salvos por medio de la fe; y esto no de vosotros, pues es don de Dios."
+                                "Porque por gracia sois salvos por medio de la fe; y esto no de vosotros, pues es don de
+                                Dios."
                             </blockquote>
                             <p class="text-xs font-bold tracking-wider text-red-300 uppercase pt-2">— Efesios 2:8</p>
                         </div>
@@ -196,11 +210,11 @@
     </section>
 
     <!-- SECCIÓN: PILARES DE NUESTRA FE -->
-    <section class="py-20 bg-gray-50 px-6 border-t border-gray-100">
+    <section class="reveal py-20 bg-gray-50 px-6 border-t border-gray-100">
         <div class="container mx-auto max-w-6xl">
             <div class="text-center mb-14">
                 <span class="text-xs uppercase tracking-widest font-bold text-red-900">Fundamentos</span>
-                <h2 class="text-3xl md:text-4xl font-black text-gray-900 tracking-tight mt-1">
+                <h2 class="text-2xl md:text-3xl font-black text-gray-900 tracking-tight mt-1">
                     Pilares de Nuestra Fe
                 </h2>
                 <div class="w-20 h-1 bg-red-900 mx-auto mt-3 rounded-full"></div>
@@ -211,53 +225,83 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 <!-- Pilar 1 -->
-                <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm card-hover-lift flex flex-col justify-between">
+                <div
+                    class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm card-hover-lift flex flex-col justify-between">
                     <div>
-                        <div class="w-12 h-12 rounded-xl bg-red-50 text-red-900 flex items-center justify-center text-2xl font-bold mb-4">
-                            📖
+                        <div class="w-12 h-12 rounded-xl bg-red-50 text-red-900 flex items-center justify-center mb-4">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                            </svg>
                         </div>
                         <h3 class="text-lg font-bold text-gray-900 mb-2">Sola Escritura</h3>
                         <p class="text-gray-600 text-xs sm:text-sm leading-relaxed">
-                            Creemos que la Biblia es la Palabra inerrante e inspirada de Dios, nuestra máxima autoridad para toda la vida.
+                            Creemos que la Biblia es la Palabra inerrante e inspirada de Dios, nuestra máxima autoridad
+                            para toda la vida.
                         </p>
                     </div>
                 </div>
 
                 <!-- Pilar 2 -->
-                <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm card-hover-lift flex flex-col justify-between">
+                <div
+                    class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm card-hover-lift flex flex-col justify-between">
                     <div>
-                        <div class="w-12 h-12 rounded-xl bg-red-50 text-red-900 flex items-center justify-center text-2xl font-bold mb-4">
-                            ✝️
+                        <div class="w-12 h-12 rounded-xl bg-red-50 text-red-900 flex items-center justify-center mb-4">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 2v20" />
+                                <path d="M6 7h12" />
+                                <path d="M9 22h6" />
+                            </svg>
                         </div>
                         <h3 class="text-lg font-bold text-gray-900 mb-2">Sola Gracia</h3>
                         <p class="text-gray-600 text-xs sm:text-sm leading-relaxed">
-                            La salvación del pecador es un regalo inmerecido de la soberana misericordia de Dios, solo mediante los méritos de Cristo.
+                            La salvación del pecador es un regalo inmerecido de la soberana misericordia de Dios, solo
+                            mediante los méritos de Cristo.
                         </p>
                     </div>
                 </div>
 
                 <!-- Pilar 3 -->
-                <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm card-hover-lift flex flex-col justify-between">
+                <div
+                    class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm card-hover-lift flex flex-col justify-between">
                     <div>
-                        <div class="w-12 h-12 rounded-xl bg-red-50 text-red-900 flex items-center justify-center text-2xl font-bold mb-4">
-                            🕊️
+                        <div class="w-12 h-12 rounded-xl bg-red-50 text-red-900 flex items-center justify-center mb-4">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M3 15c3-1 6-1.5 9-3 1.5-.8 3-2 5-2.5" />
+                                <circle cx="19.5" cy="8.5" r="1.8" />
+                                <path d="M21.3 8.5H23" />
+                                <path d="M9 12.5c.8-3 3-5 6-5.5-.5 2.5-2 4.5-4 5.5" />
+                                <path d="M4 16.5c3 1.5 7 1 10-1.5" />
+                            </svg>
                         </div>
                         <h3 class="text-lg font-bold text-gray-900 mb-2">Adoración Bíblica</h3>
                         <p class="text-gray-600 text-xs sm:text-sm leading-relaxed">
-                            Reuniones guiadas por la predicación expositiva, oración congregacional y cánticos cristocéntricos que exaltan a Dios.
+                            Reuniones guiadas por la predicación expositiva, oración congregacional y cánticos
+                            cristocéntricos que exaltan a Dios.
                         </p>
                     </div>
                 </div>
 
                 <!-- Pilar 4 -->
-                <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm card-hover-lift flex flex-col justify-between">
+                <div
+                    class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm card-hover-lift flex flex-col justify-between">
                     <div>
-                        <div class="w-12 h-12 rounded-xl bg-red-50 text-red-900 flex items-center justify-center text-2xl font-bold mb-4">
-                            🤝
+                        <div class="w-12 h-12 rounded-xl bg-red-50 text-red-900 flex items-center justify-center mb-4">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                            </svg>
                         </div>
                         <h3 class="text-lg font-bold text-gray-900 mb-2">Vida en Comunidad</h3>
                         <p class="text-gray-600 text-xs sm:text-sm leading-relaxed">
-                            Caminamos juntos en comunión fraternal, cuidándonos, orando y sirviéndonos mutuamente como una sola familia en la fe.
+                            Caminamos juntos en comunión fraternal, cuidándonos, orando y sirviéndonos mutuamente como
+                            una sola familia en la fe.
                         </p>
                     </div>
                 </div>
@@ -265,11 +309,12 @@
         </div>
     </section>
 
-    <section id="seccion-domingo" class="py-12 bg-white border-t border-gray-100">
+    <section id="seccion-domingo" class="reveal py-12 bg-white border-t border-gray-100">
         <div class="container mx-auto max-w-4xl px-6">
             <div class="text-center mb-8">
                 <span id="badge-domingo"
-                    class="bg-red-100 text-red-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest">Próximo Domingo</span>
+                    class="bg-red-100 text-red-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest">Próximo
+                    Domingo</span>
                 <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mt-2">Preparando nuestros corazones</h2>
                 <p id="fecha-domingo" class="text-red-900 font-bold text-sm mt-1"></p>
                 <p class="text-gray-500 text-xs mt-0.5">Lista de alabanzas para cantar juntos</p>
@@ -280,17 +325,20 @@
     </section>
 
     <!-- BANNER: RADIO 24/7 EN VIVO -->
-    <section class="py-16 bg-gray-50 border-t border-gray-100 px-6">
+    <section class="reveal py-16 bg-gray-50 border-t border-gray-100 px-6">
         <div class="container mx-auto max-w-5xl">
-            <div class="bg-gradient-to-r from-red-950 via-red-900 to-gray-900 text-white rounded-3xl p-8 sm:p-10 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 border border-red-800/30">
+            <div
+                class="bg-gradient-to-r from-red-950 via-red-900 to-gray-900 text-white rounded-3xl p-8 sm:p-10 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 border border-red-800/30">
                 <div class="space-y-3 text-center md:text-left flex-1">
-                    <div class="inline-flex items-center gap-2 bg-red-500/20 text-red-300 border border-red-500/30 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                    <div
+                        class="inline-flex items-center gap-2 bg-red-500/20 text-red-300 border border-red-500/30 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
                         <span class="w-2 h-2 rounded-full bg-red-400 animate-ping"></span>
                         <span>Transmisión Continua</span>
                     </div>
                     <h3 class="text-2xl sm:text-3xl font-black">Radio Online ICGPM 24/7</h3>
                     <p class="text-red-200 text-sm max-w-xl">
-                        Acompañá tu día con alabanzas, prédicas y devocionales continuos pensados para edificar tu vida espiritual en todo momento.
+                        Acompañá tu día con alabanzas, prédicas y devocionales continuos pensados para edificar tu vida
+                        espiritual en todo momento.
                     </p>
                 </div>
                 <div class="shrink-0">
@@ -305,60 +353,71 @@
     </section>
 
     <!-- VERSÍCULO DESTACADO DE LA SEMANA -->
-    <section class="py-16 bg-white border-t border-gray-100 px-6">
+    <section class="reveal py-16 bg-white border-t border-gray-100 px-6">
         <div class="container mx-auto max-w-3xl text-center space-y-4">
             <span class="text-xs uppercase tracking-widest font-bold text-red-900">Palabra de Ánimo</span>
-            <blockquote class="font-serif-bible italic text-xl sm:text-2xl md:text-3xl text-gray-800 leading-relaxed">
-                "Jehová es mi fortaleza y mi cántico, y ha sido mi salvación. Éste es mi Dios, y lo alabaré; Dios de mi padre, y lo enalteceré."
+            <blockquote class="font-serif-bible italic text-xl sm:text-2xl md:text-3xl text-gray-800 leading-relaxed"
+                data-site="versiculoTexto">
+                Jehová es mi fortaleza y mi cántico, y ha sido mi salvación. Éste es mi Dios, y lo alabaré; Dios de mi
+                padre, y lo enalteceré.
             </blockquote>
-            <p class="font-bold text-red-900 text-sm uppercase tracking-wider">— Éxodo 15:2</p>
+            <p class="font-bold text-red-900 text-sm uppercase tracking-wider" data-site="versiculoCita">— Éxodo 15:2
+            </p>
         </div>
     </section>
 
     <!-- SECCIÓN: DÓNDE NOS ENCONTRAMOS -->
-    <section id="ubicacion" class="py-20 bg-white px-6 border-t border-gray-100">
+    <section id="ubicacion" class="reveal py-20 bg-white px-6 border-t border-gray-100">
         <div class="container mx-auto max-w-5xl">
             <div class="text-center mb-12">
-                <span class="inline-block bg-red-100 text-red-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-3">Visitanos</span>
-                <h2 class="text-3xl md:text-4xl font-black text-gray-900 tracking-tight">Dónde nos encontramos</h2>
+                <span
+                    class="inline-block bg-red-100 text-red-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-3">Visitanos</span>
+                <h2 class="text-2xl md:text-3xl font-black text-gray-900 tracking-tight">Dónde nos encontramos</h2>
                 <div class="w-24 h-1 bg-red-900 mx-auto mt-4 rounded-full"></div>
-                <p class="text-gray-500 text-sm max-w-md mx-auto mt-3">Te esperamos en nuestro templo. ¡Vení y adorá con nosotros!</p>
+                <p class="text-gray-500 text-sm max-w-md mx-auto mt-3">Te esperamos en nuestro templo. ¡Vení y adorá con
+                    nosotros!</p>
             </div>
 
             <div class="rounded-2xl overflow-hidden border border-gray-200 shadow-sm">
-                <iframe
-                    title="Ubicación ICGPM"
+                <iframe title="Ubicación ICGPM"
                     src="https://www.google.com/maps?q=Jos%C3%A9+Alberdi+800,+Puerto+Madryn,+Chubut,+Argentina&output=embed"
-                    class="w-full"
-                    style="border:0; height:clamp(220px, 30vw, 360px);"
-                    loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade"
-                    allowfullscreen>
+                    class="w-full" style="border:0; height:clamp(220px, 30vw, 360px);" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade" allowfullscreen>
                 </iframe>
             </div>
             <div class="text-center mt-4">
-                <a href="https://www.google.com/maps/search/?api=1&query=Jos%C3%A9+Alberdi+800,+Puerto+Madryn,+Chubut,+Argentina" target="_blank" rel="noopener"
+                <a href="https://www.google.com/maps/search/?api=1&query=Jos%C3%A9+Alberdi+800,+Puerto+Madryn,+Chubut,+Argentina"
+                    target="_blank" rel="noopener"
                     class="inline-flex items-center gap-2 bg-red-900 text-white px-6 py-3 rounded-xl font-bold hover:bg-red-800 transition shadow-md text-sm">
                     <span>Cómo llegar</span>
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
                 </a>
             </div>
         </div>
     </section>
 
     <!-- SECCIÓN: OFRENDAS Y DONACIONES -->
-    <section id="ofrendas" class="py-16 bg-gray-50 px-6 border-t border-gray-100">
+    <section id="ofrendas" class="reveal py-16 bg-gray-50 px-6 border-t border-gray-100">
         <div class="container mx-auto max-w-5xl">
-            <div class="bg-white rounded-3xl p-8 md:p-10 border border-gray-200 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
+            <div
+                class="bg-white rounded-3xl p-8 md:p-10 border border-gray-200 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
                 <div class="text-center md:text-left">
-                    <span class="inline-block bg-red-100 text-red-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-3">Generosidad</span>
+                    <span
+                        class="inline-block bg-red-100 text-red-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-3">Generosidad</span>
                     <h2 class="text-2xl md:text-3xl font-black text-gray-900 tracking-tight">Ofrendas y Donaciones</h2>
-                    <p class="text-gray-600 text-sm mt-2">Conocé las distintas formas de apoyar la obra de la iglesia.</p>
+                    <p class="text-gray-600 text-sm mt-2">Conocé las distintas formas de apoyar la obra de la iglesia.
+                    </p>
                 </div>
                 <a href="ofrendar.html"
                     class="inline-flex items-center gap-2 bg-red-900 text-white px-6 py-3 rounded-xl font-bold hover:bg-red-800 transition shadow-md text-sm">
                     Ver formas de ofrendar
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
                 </a>
             </div>
         </div>

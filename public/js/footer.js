@@ -1,9 +1,11 @@
 /**
  * Footer - ICGPM
  * Genera e inserta el footer completo, botón "volver arriba" y WhatsApp flotante.
+ * Usa insertAdjacentHTML como navbar.js (sin document.write).
  */
 
-document.write(`    <footer id="contacto" class="bg-gray-900 text-white pt-16 pb-8 px-6 mt-auto">
+(function () {
+    const footerHTML = `    <footer id="contacto" class="bg-gray-900 text-white pt-16 pb-8 px-6 mt-auto">
         <div class="container mx-auto max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-10 text-center md:text-left border-b border-gray-800 pb-10">
             <div>
                 <h4 class="font-bold text-lg mb-4 text-red-500">Visítanos</h4>
@@ -58,7 +60,22 @@ document.write(`    <footer id="contacto" class="bg-gray-900 text-white pt-16 pb
         </svg>
         <span>Escribinos</span>
     </a>
-`);
+`;
+
+    // Insertar el footer al final del body. El script se carga al final del
+    // body, así que document.body ya existe; si no, esperar al DOM listo.
+    // Si el footer ya está insertado (doble carga del script), no duplicar.
+    function insertFooter() {
+        if (document.getElementById('contacto')) return;
+        document.body.insertAdjacentHTML('beforeend', footerHTML);
+    }
+
+    if (document.body) {
+        insertFooter();
+    } else {
+        document.addEventListener('DOMContentLoaded', insertFooter);
+    }
+})();
 
 document.addEventListener('DOMContentLoaded', () => {
     const y = document.getElementById('current-year');

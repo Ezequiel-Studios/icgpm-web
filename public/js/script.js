@@ -69,6 +69,27 @@ document.addEventListener('DOMContentLoaded', () => {
         yearSpan.textContent = new Date().getFullYear();
     }
 
+    // --- 5. ANIMACIÓN DE APARICIÓN AL HACER SCROLL ---
+    // Marca que el JS está activo (el CSS solo oculta con html.js) y
+    // revela cada .reveal cuando entra en pantalla.
+    document.documentElement.classList.add('js');
+    const revealEls = document.querySelectorAll('.reveal');
+    if (revealEls.length) {
+        if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        io.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+            revealEls.forEach((el) => io.observe(el));
+        } else {
+            revealEls.forEach((el) => el.classList.add('is-visible'));
+        }
+    }
+
     // --- 4. REGISTRO DE SERVICE WORKER (PWA) ---
     if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js')

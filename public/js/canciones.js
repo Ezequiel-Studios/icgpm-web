@@ -111,19 +111,18 @@ async function cargarCancionesPublicas() {
                 </div>
             `).join('');
         } else {
-            if (seccionDomingo) seccionDomingo.style.display = 'none';
+            // Lista vacía: la sección queda visible con el mensaje,
+            // así la fecha y el badge de domingo siguen a la vista.
             listaContainer.innerHTML = `<div class="text-center py-10 text-gray-500 text-sm">
-                <p class="text-2xl mb-2">🎵</p>
-                <p class="font-bold">No hay canciones cargadas para este domingo.</p>
-                <p class="text-xs mt-1">Volvé pronto para la lista de alabanzas.</p>
+                <p class="font-bold">No pudimos cargar la lista de alabanzas. Probá de nuevo más tarde.</p>
             </div>`;
         }
     } catch (error) {
         console.error("Error al cargar canciones:", error);
-        if (seccionDomingo) seccionDomingo.style.display = 'none';
-        listaContainer.innerHTML = `<div class="text-center py-8 text-red-700 text-sm">
-            <p class="font-bold">No se pudo cargar la lista de canciones.</p>
-            <p class="text-xs mt-1">Reintentá más tarde.</p>
+        // La sección queda visible con el mensaje; la fecha y el badge
+        // de domingo ya se actualizaron antes de la carga.
+        listaContainer.innerHTML = `<div class="text-center py-10 text-gray-500 text-sm">
+            <p class="font-bold">No pudimos cargar la lista de alabanzas. Probá de nuevo más tarde.</p>
         </div>`;
     }
 }

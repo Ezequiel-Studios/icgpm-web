@@ -141,6 +141,12 @@ function ejecutarCrossfade(nuevaUrl, horaInicio, duracionFadeMs = 2500) {
     inactivePlayer.src = nuevaUrl;
     inactivePlayer.volume = 0;
 
+    // Si el audio nuevo falla, seguir sonando el bloque actual (no mostrar
+    // error: el usuario todavía está escuchando).
+    inactivePlayer.onerror = () => {
+        console.warn("No se pudo cargar el audio del nuevo bloque:", nuevaUrl);
+    };
+
     inactivePlayer.onloadedmetadata = () => {
         const offset = calcularOffsetEnVivo(horaInicio, inactivePlayer.duration);
         inactivePlayer.currentTime = offset;
@@ -208,12 +214,40 @@ function actualizarReloj() {
     }
 }
 
+// Mostrar error de conexión con botón Reintentar (antes quedaba en
+// "Cargando transmisión..." para siempre si el audio fallaba).
+function mostrarErrorRadio() {
+    const msg = document.getElementById('radio-msg');
+    if (!msg) return;
+    isPlaying = false;
+    if (btnToggle) btnToggle.textContent = "▶";
+    if (btnLabel) btnLabel.textContent = "Escuchar en Vivo";
+    msg.innerHTML = 'No se pudo conectar a la radio. Probá de nuevo. <button type="button" id="btn-radio-reintentar" class="underline font-black ml-1">Reintentar</button>';
+    msg.classList.remove('hidden');
+    const btn = document.getElementById('btn-radio-reintentar');
+    if (btn) btn.addEventListener('click', () => {
+        msg.classList.add('hidden');
+        msg.textContent = '';
+        iniciarReproduccion();
+    });
+}
+
 // Reproducción inicial al presionar Play
 function iniciarReproduccion() {
     if (!bloqueActual || !bloqueActual.audioUrl) {
         if (currentDesc) currentDesc.textContent = "El programa actual no tiene audio asignado.";
         return;
     }
+
+    const __msg = document.getElementById('radio-msg');
+    if (__msg) { __msg.classList.add('hidden'); __msg.textContent = ''; }
+
+    // Si el audio falla (404, red), onloadedmetadata nunca se dispara:
+    // mostrar el error con reintento en vez de quedar en "Cargando...".
+    activePlayer.onerror = () => {
+        console.error("Error al cargar el audio de la radio:", bloqueActual.audioUrl);
+        mostrarErrorRadio();
+    };
 
     activePlayer.src = bloqueActual.audioUrl;
     activePlayer.volume = userVolume;
@@ -225,7 +259,7 @@ function iniciarReproduccion() {
             isPlaying = true;
             if (btnToggle) btnToggle.textContent = "⏸";
             if (btnLabel) btnLabel.textContent = "Pausar";
-        }).catch(err => console.error("Error al iniciar audio:", err));
+        }).catch(err => { console.error("Error al iniciar audio:", err); mostrarErrorRadio(); });
     };
 }
 
@@ -335,4 +369,4 @@ document.addEventListener('DOMContentLoaded', () => {
     setInterval(actualizarSintonizador, 15000);
 });
 
-const __buf = document.getElementById('radio-buffering'); [primaryAudio, secondaryAudio].forEach(a => { if(!a) return; a.addEventListener('waiting', ()=>{ if(__buf) __buf.classList.remove('hidden'); }); a.addEventListener('playing', ()=>{ if(__buf) __buf.classList.add('hidden'); }); a.addEventListener('canplay', ()=>{ if(__buf) __buf.classList.add('hidden'); }); });
+const __buf = document.getElementById('radio-buffering');[primaryAudio, secondaryAudio].forEach(a => { if (!a) return; a.addEventListener('waiting', () => { if (__buf) __buf.classList.remove('hidden'); }); a.addEventListener('playing', () => { if (__buf) __buf.classList.add('hidden'); }); a.addEventListener('canplay', () => { if (__buf) __buf.classList.add('hidden'); }); });

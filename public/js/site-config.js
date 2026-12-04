@@ -12,6 +12,8 @@ const DEFAULTS = {
     instagram: "https://www.instagram.com/i.c.g.p.m",
     facebook: "https://www.facebook.com/share/1AMAReKF9b/",
     youtube: "https://youtube.com/@icgpm",
+    versiculoTexto: "Jehová es mi fortaleza y mi cántico, y ha sido mi salvación. Éste es mi Dios, y lo alabaré; Dios de mi padre, y lo enalteceré.",
+    versiculoCita: "— Éxodo 15:2",
 };
 
 export async function loadSiteConfig() {

@@ -71,6 +71,50 @@ async function cargarSeries() {
     }
 }
 
+// ==========================================
+//   VERSÍCULO DE LA SEMANA (config/sitio)
+// ==========================================
+const VERSICULO_DEFECTO = {
+    texto: "Jehová es mi fortaleza y mi cántico, y ha sido mi salvación. Éste es mi Dios, y lo alabaré; Dios de mi padre, y lo enalteceré.",
+    cita: "Éxodo 15:2",
+};
+
+async function cargarVersiculo() {
+    const inputTexto = document.getElementById('versiculo-texto');
+    const inputCita = document.getElementById('versiculo-cita');
+    if (!inputTexto || !inputCita) return;
+    try {
+        const snap = await getDoc(doc(db, "config", "sitio"));
+        const config = snap.exists() ? snap.data() : {};
+        inputTexto.value = (typeof config.versiculoTexto === "string" && config.versiculoTexto.trim() !== "")
+            ? config.versiculoTexto.trim() : VERSICULO_DEFECTO.texto;
+        const citaGuardada = (typeof config.versiculoCita === "string" && config.versiculoCita.trim() !== "")
+            ? config.versiculoCita.trim() : VERSICULO_DEFECTO.cita;
+        inputCita.value = citaGuardada.replace(/^—\s*/, "");
+    } catch (error) {
+        console.error("Error al cargar versículo:", error);
+        inputTexto.value = VERSICULO_DEFECTO.texto;
+        inputCita.value = VERSICULO_DEFECTO.cita;
+    }
+}
+
+async function guardarVersiculo(event) {
+    event.preventDefault();
+    const texto = document.getElementById('versiculo-texto').value.trim();
+    const cita = document.getElementById('versiculo-cita').value.trim().replace(/^—\s*/, "");
+    if (!texto || !cita) {
+        mostrarToast("Completá el texto y la cita del versículo", "alerta");
+        return;
+    }
+    try {
+        await setDoc(doc(db, "config", "sitio"), { versiculoTexto: texto, versiculoCita: "— " + cita }, { merge: true });
+        mostrarToast("Versículo guardado");
+    } catch (error) {
+        console.error("Error al guardar versículo:", error);
+        mostrarToast("No se pudo guardar el versículo", "alerta");
+    }
+}
+
 let accionAEjecutar = null;
 let dragSrcIndex = null;
 
@@ -116,20 +160,24 @@ function cambiarPestaña(pestaña) {
     const secCanciones = document.getElementById('seccion-canciones');
     const secSeries = document.getElementById('seccion-series');
     const secRadio = document.getElementById('seccion-radio');
+    const secVersiculo = document.getElementById('seccion-versiculo');
     const btnCanciones = document.getElementById('tab-btn-canciones');
     const btnSeries = document.getElementById('tab-btn-series');
     const btnRadio = document.getElementById('tab-btn-radio');
+    const btnVersiculo = document.getElementById('tab-btn-versiculo');
 
-    const activo = "py-3 px-4 sm:px-6 font-bold text-red-900 border-b-2 border-red-900 text-sm sm:text-base focus:outline-none transition-colors";
-    const inactivo = "py-3 px-4 sm:px-6 font-medium text-gray-500 hover:text-gray-900 border-b-2 border-transparent text-sm sm:text-base focus:outline-none transition-colors";
+    const activo = "py-3 px-4 sm:px-6 shrink-0 font-bold text-red-900 border-b-2 border-red-900 text-sm sm:text-base focus:outline-none transition-colors";
+    const inactivo = "py-3 px-4 sm:px-6 shrink-0 font-medium text-gray-500 hover:text-gray-900 border-b-2 border-transparent text-sm sm:text-base focus:outline-none transition-colors";
 
     secCanciones.classList.toggle('hidden', pestaña !== 'canciones');
     secSeries.classList.toggle('hidden', pestaña !== 'series');
     secRadio.classList.toggle('hidden', pestaña !== 'radio');
+    secVersiculo.classList.toggle('hidden', pestaña !== 'versiculo');
 
     btnCanciones.className = pestaña === 'canciones' ? activo : inactivo;
     btnSeries.className = pestaña === 'series' ? activo : inactivo;
     btnRadio.className = pestaña === 'radio' ? activo : inactivo;
+    btnVersiculo.className = pestaña === 'versiculo' ? activo : inactivo;
 }
 
 // ==========================================
@@ -328,6 +376,10 @@ function inicializarEventos() {
     // Pestañas
     document.getElementById('tab-btn-canciones')?.addEventListener('click', () => cambiarPestaña('canciones'));
     document.getElementById('tab-btn-series')?.addEventListener('click', () => cambiarPestaña('series'));
+    document.getElementById('tab-btn-versiculo')?.addEventListener('click', () => cambiarPestaña('versiculo'));
+
+    // Versículo de la semana
+    document.getElementById('form-versiculo')?.addEventListener('submit', guardarVersiculo);
 
     // Botones Abrir Modales
     document.getElementById('btn-nueva-cancion')?.addEventListener('click', () => {
@@ -865,6 +917,7 @@ document.addEventListener('DOMContentLoaded', () => {
             cargarCanciones();
             cargarSeries();
             cargarRadio();
+            cargarVersiculo();
         } else {
             // Usuario deslogueado: mostrar login
             seccionLogin.classList.remove('hidden');
@@ -873,4 +926,4 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 });
-if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(() => {}); }
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(() => { }); }

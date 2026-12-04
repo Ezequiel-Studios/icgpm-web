@@ -54,10 +54,9 @@ async function init() {
         let seen = null;
         try { seen = localStorage.getItem(KEY); } catch (e) { }
 
-        if (seen === null) {
-            try { localStorage.setItem(KEY, id); } catch (e) { }
-            return;
-        }
+        // Mostrar el banner también en la primera visita (seen === null):
+        // antes se guardaba el id y se salía sin mostrar nada, justo a quien
+        // más le sirve enterarse de la prédica nueva.
         if (seen === id) return;
 
         try { localStorage.setItem(KEY, id); } catch (e) { }
