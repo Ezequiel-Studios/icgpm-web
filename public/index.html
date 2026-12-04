@@ -65,8 +65,8 @@
     <script src="js/navbar.js"></script>
 
     <section id="inicio"
-        class="relative min-h-[80svh] md:min-h-screen flex items-center justify-center pt-16 pb-14 md:pt-20 md:pb-20 px-6 bg-cover bg-center bg-scroll md:bg-fixed"
-        style="background-image: url('imagenes/fondo_inicio2.webp');" role="banner">
+        class="relative min-h-[80svh] md:min-h-screen flex items-center justify-center overflow-hidden pt-16 pb-14 md:pt-20 md:pb-20 px-6"
+        role="banner">
 
         <div class="hero-bg" aria-hidden="true"></div>
 
@@ -248,11 +248,9 @@
                     class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm card-hover-lift flex flex-col justify-between">
                     <div>
                         <div class="w-12 h-12 rounded-xl bg-red-50 text-red-900 flex items-center justify-center mb-4">
-                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M12 2v20" />
-                                <path d="M6 7h12" />
-                                <path d="M9 22h6" />
+                            <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true">
+                                <path
+                                    d="M200,72H160V32a16,16,0,0,0-16-16H112A16,16,0,0,0,96,32V72H56A16,16,0,0,0,40,88v32a16,16,0,0,0,16,16H96v88a16,16,0,0,0,16,16h32a16,16,0,0,0,16-16V136h40a16,16,0,0,0,16-16V88A16,16,0,0,0,200,72Zm0,48H152a8,8,0,0,0-8,8v96H112V128a8,8,0,0,0-8-8H56V88h48a8,8,0,0,0,8-8V32h32V80a8,8,0,0,0,8,8h48Z" />
                             </svg>
                         </div>
                         <h3 class="text-lg font-bold text-gray-900 mb-2">Sola Gracia</h3>
@@ -268,13 +266,14 @@
                     class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm card-hover-lift flex flex-col justify-between">
                     <div>
                         <div class="w-12 h-12 rounded-xl bg-red-50 text-red-900 flex items-center justify-center mb-4">
-                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M3 15c3-1 6-1.5 9-3 1.5-.8 3-2 5-2.5" />
-                                <circle cx="19.5" cy="8.5" r="1.8" />
-                                <path d="M21.3 8.5H23" />
-                                <path d="M9 12.5c.8-3 3-5 6-5.5-.5 2.5-2 4.5-4 5.5" />
-                                <path d="M4 16.5c3 1.5 7 1 10-1.5" />
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="6"
+                                stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 128 128"
+                                aria-hidden="true">
+                                <path d="M78.76 31.75l9.65-13.34" />
+                                <path d="M49.66 31.66L40.6 20.05" />
+                                <path d="M64.04 27.84l.04-18.22" />
+                                <path d="M39.66 105.16c.92-1.78 6.15-2.09 9.93-11.54c1.95-4.87.45-10.22 9.2-13.21c3.19-1.09 4.16-7.27-1.69-7.27c-11.33 0-13.59 7.56-13.59 7.56s-.37-28.87-.55-33.3c-.14-3.4-1.7-6.28-3.71-6.77c-3.44-.83-5.08 1.7-5.08 1.7s-.04-.8-.04-4.01c0-4.47-2.46-6.13-5.27-6.33c-2.82-.2-5.83 1.45-6.01 6.02l.14 2.98s-1.05-1.58-4.24-1.8c-2.52-.17-4.12 1.76-4.37 4.57l-.65 4.42s-.86-.42-3.31.26c-2.93.82-3.11 5.96-3.11 5.96s-.97 13.57-1.95 30.16c-.58 9.78 4.53 17.49 6.77 20.52c1.32 1.78.43 14.32.06 18.92H39.2c-.3-3.42-.61-10.9-.63-11.38c-.06-2.4-.01-5.32 1.09-7.46z" />
+                                <path d="M115.87 105.08c2.24-3.03 7.35-10.74 6.77-20.52c-.98-16.58-1.95-30.15-1.95-30.15s-.18-5.14-3.11-5.96c-2.45-.68-3.31-.26-3.31-.26l-.65-4.42c-.25-2.81-1.85-4.74-4.37-4.57c-3.19.22-4.24 1.8-4.24 1.8l.14-2.98c-.18-4.57-3.19-6.22-6.01-6.02c-2.81.2-5.27 1.86-5.27 6.33c0 3.21-.04 4.01-.04 4.01s-1.64-2.53-5.08-1.7c-2.01.49-3.57 3.37-3.71 6.77c-.18 4.43-.55 33.3-.55 33.3s-2.26-7.56-13.59-7.56c-5.85 0-4.88 6.18-1.69 7.27c8.75 2.99 7.25 8.34 9.2 13.21c3.78 9.45 9.01 9.76 9.93 11.54c1.1 2.14 1.15 5.06 1.09 7.46c-.02.48-.32 7.94-.62 11.37h27.01c-.38-4.6-1.27-17.14.05-18.92z" />
                             </svg>
                         </div>
                         <h3 class="text-lg font-bold text-gray-900 mb-2">Adoración Bíblica</h3>
@@ -292,10 +291,12 @@
                         <div class="w-12 h-12 rounded-xl bg-red-50 text-red-900 flex items-center justify-center mb-4">
                             <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2"
                                 stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                                <circle cx="9" cy="7" r="4" />
-                                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                                <path d="M17 21a5 5 0 0 0-10 0" />
+                                <path d="M22 10.5a3.5 3.5 0 0 0-5.507-2.868" />
+                                <path d="M7.507 7.632A3.5 3.5 0 0 0 2 10.5" />
+                                <circle cx="12" cy="13" r="3" />
+                                <circle cx="18.5" cy="4.5" r="2.5" />
+                                <circle cx="5.5" cy="4.5" r="2.5" />
                             </svg>
                         </div>
                         <h3 class="text-lg font-bold text-gray-900 mb-2">Vida en Comunidad</h3>

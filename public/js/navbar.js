@@ -117,11 +117,11 @@
     }
 
     // Marcar página activa en el menú desktop
-    const __page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    const __page = (location.pathname.split('/').pop() || 'index').replace(/\.html$/i, '').toLowerCase();
     document.addEventListener('DOMContentLoaded', () => {
-        const active = __page === '' ? 'index.html' : __page;
         document.querySelectorAll('#desktop-nav-links .nav-link').forEach((a) => {
-            if (a.dataset.page === active) {
+            const page = a.dataset.page.replace(/\.html$/i, '').toLowerCase();
+            if (page === __page) {
                 a.classList.remove('text-gray-600');
                 a.classList.add('text-red-900', 'font-bold', 'border-b-2', 'border-red-900', 'pb-1');
             }
