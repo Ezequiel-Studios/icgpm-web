@@ -32,8 +32,9 @@ let inactivePlayer = secondaryAudio;
 if (primaryAudio) primaryAudio.volume = userVolume;
 secondaryAudio.volume = userVolume;
 
-const btnToggle = document.getElementById('btn-radio-toggle');
 const btnLabel = document.getElementById('radio-btn-label');
+const toggleButtons = document.querySelectorAll('[data-radio-toggle]');
+const radioTopStatus = document.getElementById('radio-top-status');
 const currentTitle = document.getElementById('radio-current-title');
 const currentDesc = document.getElementById('radio-current-desc');
 const nextInfo = document.getElementById('radio-next-info');
@@ -44,6 +45,30 @@ const volumeSlider = document.getElementById('radio-volume');
 const btnMute = document.getElementById('btn-volume-mute');
 const iconVolHigh = document.getElementById('icon-vol-high');
 const iconVolMute = document.getElementById('icon-vol-mute');
+
+function actualizarControlesRadio() {
+    const hayAudioDisponible = Boolean(bloqueActual && bloqueActual.audioUrl);
+
+    toggleButtons.forEach(button => {
+        const icon = button.querySelector('[data-radio-toggle-icon]');
+        const label = button.querySelector('[data-radio-toggle-label]');
+        if (icon) icon.textContent = isPlaying ? '⏸' : '▶';
+        if (label) label.textContent = isPlaying ? 'Pausar' : 'Escuchar';
+        button.disabled = !hayAudioDisponible && !isPlaying;
+        button.setAttribute('aria-label', isPlaying ? 'Pausar la radio' : 'Escuchar la radio');
+    });
+
+    if (btnLabel) btnLabel.textContent = isPlaying ? 'Pausar' : 'Escuchar en Vivo';
+    if (radioTopStatus) {
+        if (isPlaying) {
+            radioTopStatus.textContent = `Al aire: ${bloqueActual ? bloqueActual.titulo : 'Radio ICGPM'}`;
+        } else if (hayAudioDisponible) {
+            radioTopStatus.textContent = `Radio 24/7 · ${bloqueActual.titulo}`;
+        } else {
+            radioTopStatus.textContent = 'La radio no está disponible en este momento.';
+        }
+    }
+}
 
 // Sincronizar UI de volumen
 function actualizarUIVolumen() {
@@ -84,9 +109,12 @@ async function cargarGrilla() {
 
         actualizarSintonizador();
         renderGrilla();
+        actualizarControlesRadio();
     } catch (error) {
         console.error("Error al cargar la radio:", error);
         if (currentTitle) currentTitle.textContent = "Sin programación cargada";
+        if (radioTopStatus) radioTopStatus.textContent = "No se pudo cargar la radio. Probá más tarde.";
+        toggleButtons.forEach(button => { button.disabled = true; });
         if (scheduleContainer) {
             scheduleContainer.innerHTML = `<div class="p-8 text-center text-red-600 text-sm">No se pudo cargar la programación.</div>`;
         }
@@ -184,7 +212,10 @@ function ejecutarCrossfade(nuevaUrl, horaInicio, duracionFadeMs = 2500) {
 // Actualizar textos, grilla y disparar transiciones sólo cuando cambia el programa
 function actualizarSintonizador() {
     const res = calcularBloques();
-    if (!res.activo) return;
+    if (!res.activo) {
+        actualizarControlesRadio();
+        return;
+    }
 
     const cambioDePrograma = !bloqueActual || bloqueActual.id !== res.activo.id;
     bloqueActual = res.activo;
@@ -192,6 +223,7 @@ function actualizarSintonizador() {
 
     if (currentTitle) currentTitle.textContent = bloqueActual.titulo;
     if (currentDesc) currentDesc.textContent = bloqueActual.descripcion || `Programa al aire • ${bloqueActual.tipo.toUpperCase()}`;
+    actualizarControlesRadio();
 
     if (siguienteBloque && nextInfo) {
         nextInfo.textContent = `A continuación: ${siguienteBloque.titulo} (${siguienteBloque.hora} hs)`;
@@ -217,11 +249,11 @@ function actualizarReloj() {
 // Mostrar error de conexión con botón Reintentar (antes quedaba en
 // "Cargando transmisión..." para siempre si el audio fallaba).
 function mostrarErrorRadio() {
+    isPlaying = false;
+    actualizarControlesRadio();
+    if (radioTopStatus) radioTopStatus.textContent = "No se pudo conectar. Volvé a tocar para intentar.";
     const msg = document.getElementById('radio-msg');
     if (!msg) return;
-    isPlaying = false;
-    if (btnToggle) btnToggle.textContent = "▶";
-    if (btnLabel) btnLabel.textContent = "Escuchar en Vivo";
     msg.innerHTML = 'No se pudo conectar a la radio. Probá de nuevo. <button type="button" id="btn-radio-reintentar" class="underline font-black ml-1">Reintentar</button>';
     msg.classList.remove('hidden');
     const btn = document.getElementById('btn-radio-reintentar');
@@ -257,8 +289,7 @@ function iniciarReproduccion() {
         activePlayer.currentTime = offset;
         activePlayer.play().then(() => {
             isPlaying = true;
-            if (btnToggle) btnToggle.textContent = "⏸";
-            if (btnLabel) btnLabel.textContent = "Pausar";
+            actualizarControlesRadio();
         }).catch(err => { console.error("Error al iniciar audio:", err); mostrarErrorRadio(); });
     };
 }
@@ -272,8 +303,7 @@ function pausarReproduccion() {
     activePlayer.pause();
     inactivePlayer.pause();
     isPlaying = false;
-    if (btnToggle) btnToggle.textContent = "▶";
-    if (btnLabel) btnLabel.textContent = "Escuchar en Vivo";
+    actualizarControlesRadio();
 }
 
 // Renderizar la grilla en el DOM (solo cuando hay cambios de programas)
@@ -306,19 +336,13 @@ function renderGrilla() {
 }
 
 // Eventos de botones
-btnToggle?.addEventListener('click', () => {
-    if (!bloqueActual || !bloqueActual.audioUrl) {
-        const __msg = document.getElementById('radio-msg');
-        if (__msg) { __msg.textContent = "El bloque actual no tiene un audio asignado todavía."; __msg.classList.remove('hidden'); setTimeout(() => __msg.classList.add('hidden'), 4000); }
-        return;
-    }
-
+toggleButtons.forEach(button => button.addEventListener('click', () => {
     if (isPlaying) {
         pausarReproduccion();
     } else {
         iniciarReproduccion();
     }
-});
+}));
 
 // Eventos de control de volumen
 volumeSlider?.addEventListener('input', (e) => {
@@ -358,6 +382,7 @@ function actualizarProgresoRadio() {
     if (p) p.addEventListener('timeupdate', actualizarProgresoRadio);
 });
 document.addEventListener('DOMContentLoaded', () => {
+    toggleButtons.forEach(button => { button.disabled = true; });
     actualizarUIVolumen();
     actualizarReloj();
     cargarGrilla();

@@ -64,8 +64,20 @@
 
     <script src="js/navbar.js"></script>
 
+    <div class="home-radio-bar" role="region" aria-label="Controles de radio">
+        <div class="home-radio-bar__inner">
+            <span id="radio-top-status" class="home-radio-bar__status" aria-live="polite">Cargando radio...</span>
+            <button type="button" class="home-radio-bar__button" data-radio-toggle disabled
+                aria-label="Escuchar la radio">
+                <span data-radio-toggle-icon aria-hidden="true">▶</span>
+                <span data-radio-toggle-label>Escuchar</span>
+            </button>
+        </div>
+    </div>
+    <audio id="audio-player" class="hidden"></audio>
+
     <section id="inicio"
-        class="relative min-h-[80svh] md:min-h-screen flex items-center justify-center overflow-hidden pt-16 pb-14 md:pt-20 md:pb-20 px-6"
+        class="home-hero relative min-h-[80svh] md:min-h-screen flex items-center justify-center overflow-hidden pt-16 pb-14 md:pt-20 md:pb-20 px-6"
         role="banner">
 
         <div class="hero-bg" aria-hidden="true"></div>
@@ -97,57 +109,6 @@
             <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
             </svg>
-        </div>
-    </section>
-
-    <section id="horarios" class="reveal py-24 bg-gray-50 px-6">
-        <div class="container mx-auto max-w-5xl">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-black text-red-900 uppercase tracking-tight">Reuniones Semanales
-                </h2>
-                <div class="w-24 h-1 bg-red-900 mx-auto mt-4 rounded-full"></div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-
-                <div
-                    class="bg-white p-10 rounded-2xl shadow-sm border-t-4 border-red-900 hover:shadow-xl hover:-translate-y-2 transition duration-300 text-center group">
-                    <div
-                        class="inline-block p-4 rounded-full bg-red-50 text-red-900 mb-4 group-hover:bg-red-900 group-hover:text-white transition duration-300">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"
-                            class="w-16 h-16 icon-animate">
-                            <path fill-rule="evenodd" clip-rule="evenodd"
-                                d="M23.4481 13.1661C23.7827 12.9446 24.2173 12.9446 24.5519 13.1661L31.3519 17.6661C31.6317 17.8513 31.8 18.1644 31.8 18.5V22.8009L41.2658 25.411C41.6995 25.5306 42 25.9251 42 26.375V42H40V27.1366L30.5342 24.5265C30.1005 24.4069 29.8 24.0124 29.8 23.5625V19.0374L24 15.1991L18.2 19.0374V23.5625C18.2 23.9758 17.9457 24.3466 17.5601 24.4954L8 28.1859V42H6V27.5C6 27.0867 6.25428 26.7159 6.63987 26.5671L16.2 22.8766V18.5C16.2 18.1644 16.3683 17.8513 16.6481 17.6661L23.4481 13.1661Z"
-                                fill="currentColor" />
-                            <path fill-rule="evenodd" clip-rule="evenodd" d="M18 27L18 42L16 42L16 27L18 27Z"
-                                fill="currentColor" />
-                            <path fill-rule="evenodd" clip-rule="evenodd" d="M32 27L32 42L30 42L30 27L32 27Z"
-                                fill="currentColor" />
-                            <path d="M21 32C21 30.3431 22.3431 29 24 29C25.6569 29 27 30.3431 27 32V42H21V32Z"
-                                fill="currentColor" />
-                            <path fill-rule="evenodd" clip-rule="evenodd" d="M23 14V6H25V14H23Z" fill="currentColor" />
-                            <path fill-rule="evenodd" clip-rule="evenodd" d="M28 11L20 11L20 9L28 9L28 11Z"
-                                fill="currentColor" />
-                        </svg>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-2">Reunión General</h3>
-                    <p class="text-red-700 font-bold text-lg uppercase tracking-wide">Domingo 10hs</p>
-                </div>
-
-                <div
-                    class="bg-white p-10 rounded-2xl shadow-sm border-t-4 border-red-900 hover:shadow-xl hover:-translate-y-2 transition duration-300 text-center group">
-                    <div
-                        class="inline-block p-4 rounded-full bg-red-50 text-red-900 mb-4 group-hover:bg-red-900 group-hover:text-white transition duration-300">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor"
-                            class="w-16 h-16 icon-animate">
-                            <path
-                                d="M 15 3 C 13.355469 3 12 4.355469 12 6 L 12.015625 5.835938 L 11.03125 11.746094 L 9.140625 16.917969 C 9.105469 16.964844 9.0625 17 9 17 L 8 17 L 8 16 L 3 16 L 3 29 L 8 29 L 8 26 L 11.925781 26 C 13.570313 26 15.050781 25.203125 16 23.964844 C 16.949219 25.203125 18.429688 26 20.074219 26 L 24 26 L 24 29 L 29 29 L 29 16 L 24 16 L 24 17 L 23 17 C 22.9375 17 22.894531 16.964844 22.859375 16.917969 L 20.96875 11.746094 L 19.984375 5.835938 L 20 6 C 20 4.355469 18.644531 3 17 3 C 16.660156 3 16.3125 3.066406 16 3.226563 C 15.6875 3.066406 15.339844 3 15 3 Z M 14.964844 5.015625 C 14.984375 5.160156 15 5.488281 15 6 L 15 21.4375 C 14.722656 22.921875 13.445313 24 11.925781 24 L 8 24 L 8 19 L 9 19 C 9.785156 19 10.515625 18.574219 10.902344 17.890625 L 10.941406 17.816406 L 12.96875 12.253906 L 14 6.082031 L 14 6 C 14 5.449219 14.421875 5.035156 14.964844 5.015625 Z M 17.035156 5.015625 C 17.578125 5.035156 18 5.449219 18 6 L 18 6.082031 L 19.03125 12.253906 L 21.058594 17.816406 L 21.097656 17.890625 C 21.484375 18.574219 22.214844 19 23 19 L 24 19 L 24 24 L 20.074219 24 C 18.554688 24 17.277344 22.921875 17 21.4375 L 17 6 C 17 5.488281 17.015625 5.160156 17.035156 5.015625 Z M 5 18 L 6 18 L 6 27 L 5 27 Z M 26 18 L 27 18 L 27 27 L 26 27 Z" />
-                        </svg>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-2">Reunión de Oración</h3>
-                    <p class="text-red-700 font-bold text-lg uppercase tracking-wide">Miércoles 18hs</p>
-                </div>
-            </div>
         </div>
     </section>
 
@@ -310,6 +271,89 @@
         </div>
     </section>
 
+    <section id="horarios" class="reveal py-24 bg-gray-50 px-6">
+        <div class="container mx-auto max-w-5xl">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-black text-red-900 uppercase tracking-tight">Reuniones Semanales
+                </h2>
+                <div class="w-24 h-1 bg-red-900 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div
+                    class="bg-white p-10 rounded-2xl shadow-sm border-t-4 border-red-900 hover:shadow-xl hover:-translate-y-2 transition duration-300 text-center group">
+                    <div
+                        class="inline-block p-4 rounded-full bg-red-50 text-red-900 mb-4 group-hover:bg-red-900 group-hover:text-white transition duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"
+                            class="w-16 h-16 icon-animate">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M23.4481 13.1661C23.7827 12.9446 24.2173 12.9446 24.5519 13.1661L31.3519 17.6661C31.6317 17.8513 31.8 18.1644 31.8 18.5V22.8009L41.2658 25.411C41.6995 25.5306 42 25.9251 42 26.375V42H40V27.1366L30.5342 24.5265C30.1005 24.4069 29.8 24.0124 29.8 23.5625V19.0374L24 15.1991L18.2 19.0374V23.5625C18.2 23.9758 17.9457 24.3466 17.5601 24.4954L8 28.1859V42H6V27.5C6 27.0867 6.25428 26.7159 6.63987 26.5671L16.2 22.8766V18.5C16.2 18.1644 16.3683 17.8513 16.6481 17.6661L23.4481 13.1661Z"
+                                fill="currentColor" />
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M18 27L18 42L16 42L16 27L18 27Z"
+                                fill="currentColor" />
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M32 27L32 42L30 42L30 27L32 27Z"
+                                fill="currentColor" />
+                            <path d="M21 32C21 30.3431 22.3431 29 24 29C25.6569 29 27 30.3431 27 32V42H21V32Z"
+                                fill="currentColor" />
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M23 14V6H25V14H23Z" fill="currentColor" />
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M28 11L20 11L20 9L28 9L28 11Z"
+                                fill="currentColor" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Reunión General</h3>
+                    <p class="text-red-700 font-bold text-lg uppercase tracking-wide">Domingo 10hs</p>
+                </div>
+
+                <div
+                    class="bg-white p-10 rounded-2xl shadow-sm border-t-4 border-red-900 hover:shadow-xl hover:-translate-y-2 transition duration-300 text-center group">
+                    <div
+                        class="inline-block p-4 rounded-full bg-red-50 text-red-900 mb-4 group-hover:bg-red-900 group-hover:text-white transition duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor"
+                            class="w-16 h-16 icon-animate">
+                            <path
+                                d="M 15 3 C 13.355469 3 12 4.355469 12 6 L 12.015625 5.835938 L 11.03125 11.746094 L 9.140625 16.917969 C 9.105469 16.964844 9.0625 17 9 17 L 8 17 L 8 16 L 3 16 L 3 29 L 8 29 L 8 26 L 11.925781 26 C 13.570313 26 15.050781 25.203125 16 23.964844 C 16.949219 25.203125 18.429688 26 20.074219 26 L 24 26 L 24 29 L 29 29 L 29 16 L 24 16 L 24 17 L 23 17 C 22.9375 17 22.894531 16.964844 22.859375 16.917969 L 20.96875 11.746094 L 19.984375 5.835938 L 20 6 C 20 4.355469 18.644531 3 17 3 C 16.660156 3 16.3125 3.066406 16 3.226563 C 15.6875 3.066406 15.339844 3 15 3 Z M 14.964844 5.015625 C 14.984375 5.160156 15 5.488281 15 6 L 15 21.4375 C 14.722656 22.921875 13.445313 24 11.925781 24 L 8 24 L 8 19 L 9 19 C 9.785156 19 10.515625 18.574219 10.902344 17.890625 L 10.941406 17.816406 L 12.96875 12.253906 L 14 6.082031 L 14 6 C 14 5.449219 14.421875 5.035156 14.964844 5.015625 Z M 17.035156 5.015625 C 17.578125 5.035156 18 5.449219 18 6 L 18 6.082031 L 19.03125 12.253906 L 21.058594 17.816406 L 21.097656 17.890625 C 21.484375 18.574219 22.214844 19 23 19 L 24 19 L 24 24 L 20.074219 24 C 18.554688 24 17.277344 22.921875 17 21.4375 L 17 6 C 17 5.488281 17.015625 5.160156 17.035156 5.015625 Z M 5 18 L 6 18 L 6 27 L 5 27 Z M 26 18 L 27 18 L 27 27 L 26 27 Z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Reunión de Oración</h3>
+                    <p class="text-red-700 font-bold text-lg uppercase tracking-wide">Miércoles 18hs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: DÓNDE NOS ENCONTRAMOS -->
+    <section id="ubicacion" class="reveal py-20 bg-white px-6 border-t border-gray-100">
+        <div class="container mx-auto max-w-5xl">
+            <div class="text-center mb-12">
+                <span
+                    class="inline-block bg-red-100 text-red-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-3">Visitanos</span>
+                <h2 class="text-2xl md:text-3xl font-black text-gray-900 tracking-tight">Dónde nos encontramos</h2>
+                <div class="w-24 h-1 bg-red-900 mx-auto mt-4 rounded-full"></div>
+                <p class="text-gray-500 text-sm max-w-md mx-auto mt-3">Te esperamos en nuestro templo. ¡Vení y adorá con
+                    nosotros!</p>
+            </div>
+
+            <div class="rounded-2xl overflow-hidden border border-gray-200 shadow-sm">
+                <iframe title="Ubicación ICGPM"
+                    src="https://www.google.com/maps?q=Jos%C3%A9+Alberdi+800,+Puerto+Madryn,+Chubut,+Argentina&output=embed"
+                    class="w-full" style="border:0; height:clamp(220px, 30vw, 360px);" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade" allowfullscreen>
+                </iframe>
+            </div>
+            <div class="text-center mt-4">
+                <a href="https://www.google.com/maps/search/?api=1&query=Jos%C3%A9+Alberdi+800,+Puerto+Madryn,+Chubut,+Argentina"
+                    target="_blank" rel="noopener"
+                    class="inline-flex items-center gap-2 bg-red-900 text-white px-6 py-3 rounded-xl font-bold hover:bg-red-800 transition shadow-md text-sm">
+                    <span>Cómo llegar</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
     <section id="seccion-domingo" class="reveal py-12 bg-white border-t border-gray-100">
         <div class="container mx-auto max-w-4xl px-6">
             <div class="text-center mb-8">
@@ -367,39 +411,6 @@
         </div>
     </section>
 
-    <!-- SECCIÓN: DÓNDE NOS ENCONTRAMOS -->
-    <section id="ubicacion" class="reveal py-20 bg-white px-6 border-t border-gray-100">
-        <div class="container mx-auto max-w-5xl">
-            <div class="text-center mb-12">
-                <span
-                    class="inline-block bg-red-100 text-red-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-3">Visitanos</span>
-                <h2 class="text-2xl md:text-3xl font-black text-gray-900 tracking-tight">Dónde nos encontramos</h2>
-                <div class="w-24 h-1 bg-red-900 mx-auto mt-4 rounded-full"></div>
-                <p class="text-gray-500 text-sm max-w-md mx-auto mt-3">Te esperamos en nuestro templo. ¡Vení y adorá con
-                    nosotros!</p>
-            </div>
-
-            <div class="rounded-2xl overflow-hidden border border-gray-200 shadow-sm">
-                <iframe title="Ubicación ICGPM"
-                    src="https://www.google.com/maps?q=Jos%C3%A9+Alberdi+800,+Puerto+Madryn,+Chubut,+Argentina&output=embed"
-                    class="w-full" style="border:0; height:clamp(220px, 30vw, 360px);" loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade" allowfullscreen>
-                </iframe>
-            </div>
-            <div class="text-center mt-4">
-                <a href="https://www.google.com/maps/search/?api=1&query=Jos%C3%A9+Alberdi+800,+Puerto+Madryn,+Chubut,+Argentina"
-                    target="_blank" rel="noopener"
-                    class="inline-flex items-center gap-2 bg-red-900 text-white px-6 py-3 rounded-xl font-bold hover:bg-red-800 transition shadow-md text-sm">
-                    <span>Cómo llegar</span>
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                    </svg>
-                </a>
-            </div>
-        </div>
-    </section>
-
     <!-- SECCIÓN: OFRENDAS Y DONACIONES -->
     <section id="ofrendas" class="reveal py-16 bg-gray-50 px-6 border-t border-gray-100">
         <div class="container mx-auto max-w-5xl">
@@ -427,6 +438,7 @@
     <script src="js/footer.js"></script>
 
     <script src="js/mini-player.js"></script>
+    <script type="module" src="js/radio.js"></script>
     <script type="module" src="js/new-sermon-banner.js"></script>
     <script type="module" src="js/site-config.js"></script>
     <script src="js/script.js"></script>
